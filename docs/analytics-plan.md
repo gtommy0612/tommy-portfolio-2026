@@ -40,7 +40,7 @@ localhost / 127.0.0.1 預設不追蹤。
 | 事件 | 觸發 | 參數 | Key event |
 |---|---|---|---|
 | `resume_download` | 點 `Resume_TommyChi.pdf` | `location` | ✅ |
-| `contact_click` | mailto / cal.com / LinkedIn / Behance | `method`: email / cal / linkedin / behance；`location` | ✅ |
+| `contact_click` | mailto / Google Calendar 預約頁 / LinkedIn / Behance | `method`: email / cal / linkedin / behance；`location` | ✅ |
 | `case_study_click` | 點往 case study 的連結 | `case_study`（slug）、`location`（例 works、work、next_project） | |
 | `section_view` | 區塊有一半進入畫面（每頁每區一次） | `section`（例 hero、strengths、works、about、contact、services、process、faq） | |
 | `case_study_progress` | case study 頁捲到 25 / 50 / 75 / 100% | `case_study`、`percent` | |

@@ -122,7 +122,7 @@
       track('resume_download', { location: where });
     } else if (/^mailto:/i.test(href)) {
       track('contact_click', { method: 'email', location: where });
-    } else if (/cal\.com\//i.test(href)) {
+    } else if (/cal\.com\/|calendar\.app\.google\//i.test(href)) {
       track('contact_click', { method: 'cal', location: where });
     } else if (/linkedin\.com\//i.test(href)) {
       track('contact_click', { method: 'linkedin', location: where });

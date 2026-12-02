@@ -17,7 +17,7 @@
 // back to the services #work section, and links to the other case study keep ?from.
 (function () {
   var EMAIL = 'gtommy0612@gmail.com';
-  var CAL = 'https://cal.com/tommychi';
+  var CAL = 'https://calendar.app.google/aiQuTahNJ9bZhg839';
   var arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var out = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 
