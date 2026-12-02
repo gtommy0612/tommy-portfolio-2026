@@ -59,6 +59,15 @@
         "value": "open sans",
         "createdAt": "2026-11-16T10:14:58.172Z",
         "reason": "Claude: the demo replicates the client prototype, whose token file (assets/us-state-gov-ai-bid-prototype/design-tokens.svg) specifies Open Sans"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "services/zh/index.html"
+        ],
+        "createdAt": "2026-11-30T13:00:20.919Z",
+        "reason": "Claude, per DESIGN.md: only flagged text is the quiet (#86868B) tone on the two-tone h2 follow-ups (32-48px) and the aria-hidden 40px step numbers; large text needs 3:1 and 3.6:1 passes"
       }
     ]
   }

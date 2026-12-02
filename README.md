@@ -27,7 +27,7 @@ Static HTML + Tailwind CSS (CDN). No build step.
 - **Portfolio** (`/`, case studies): for hiring teams. English only. CTAs: resume, email.
 - **Services** (`/services/`, `/services/zh/`): for freelance clients. English + Traditional Chinese, with a language switch in the header. CTAs: book a call (cal.com), email. Unlisted: nothing in the portfolio links to it, and both pages are `noindex`. Reach it by URL only.
 
-The services pages reuse the case-study pages as proof — they link to `../us-state-gov-*.html`.
+The services pages reuse the case-study pages as proof. They link to `../us-state-gov-*.html?from=services-zh` (EN: `?from=services`), which keeps the services header and footer on the case study (see DESIGN.md, Services site).
 
 ## Conventions
 

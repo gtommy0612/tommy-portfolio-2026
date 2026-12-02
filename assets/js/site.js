@@ -62,7 +62,7 @@
     var head = el ? (el.querySelector('h2') || el) : null;
     var y = head ? Math.max(0, head.getBoundingClientRect().top + window.scrollY - 104) : 0;
     glide(y);
-    if (history.replaceState) history.replaceState(null, '', id ? '#' + id : location.pathname);
+    if (history.replaceState) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
     if (head) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
   });
 
