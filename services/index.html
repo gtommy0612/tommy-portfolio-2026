@@ -1,364 +1,304 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="zh-Hant">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Tommy Chi | UX & Design System Services</title>
+  <title>Tommy Chi｜投標原型、設計兼職、外銷官網改版</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
   <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
   <meta name="description"
-    content="Freelance UX and design system services by Tommy Chi: UX audits and redesigns, WCAG 2.2 AA design systems, AI-accelerated prototypes, and product consulting for B2B SaaS and government portals.">
-  <link rel="alternate" hreflang="en" href="/services/">
-  <link rel="alternate" hreflang="zh-Hant" href="/services/zh/">
-  <link rel="alternate" hreflang="x-default" href="/services/">
+    content="Tommy Chi 的設計接案方案：政府標案評選用的可點擊原型、資深產品設計兼職月約、外銷製造商英文官網改版。每個方案都從免費的第一步開始，價格公開。">
 
   <!-- Google Fonts - Geist -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS CDN + shared config -->
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/css/e3.css">
+  <script src="../assets/js/layout.js"></script>
   <script src="../assets/js/analytics.js" defer></script>
-
-  <style type="text/tailwindcss">
-  @layer base {
-    html {
-      scroll-padding-top: 4rem;
-      scroll-behavior: smooth;
-    }
-    /* E3 base: 16px body, accent focus ring */
-    body { @apply text-body; }
-    a:focus-visible, button:focus-visible, [tabindex]:focus-visible { @apply outline outline-2 outline-offset-4 outline-accent rounded-[10px]; }
-    h1, h2, h3, h4, h5, h6 {
-      @apply text-ink antialiased m-0 p-0;
-    }
-    h1 { @apply text-[2rem]   font-semibold    leading-[1.15] tracking-[-0.016em] mb-[0.5em]
-                lg:text-[4rem]    lg:leading-[1.08] lg:tracking-[-0.024em]; }
-    h2 { @apply text-[1.75rem] font-semibold    leading-[1.2]  tracking-[-0.011em] mb-[0.5em]
-                lg:text-[2.5rem]  lg:leading-[1.12] lg:tracking-[-0.022em]; }
-    h3 { @apply text-[1.5rem]  font-semibold leading-[1.25] tracking-[-0.007em] mb-[0.6em]
-                lg:text-[1.75rem] lg:leading-[1.18] lg:tracking-[-0.014em]; }
-    h4 { @apply text-[1.25rem] font-semibold leading-[1.3]  tracking-[-0.007em] mb-[0.5em]; }
-    h5 { @apply text-[1rem]    font-semibold leading-[1.4]  tracking-normal mb-[0.6em]; }
-    h6 { @apply text-[0.875rem] font-medium  leading-[1.4]  tracking-[0.005em] mb-[0.6em]; }
-  }
-  </style>
+  <!-- Deep links from outreach emails (#bid, #part-time, #website) land below the 64px bar -->
+  <style>html { scroll-padding-top: 88px; } details > summary::-webkit-details-marker { display: none; }</style>
 </head>
 
-<body
-  class="bg-surface-muted text-border-default font-sans antialiased selection:bg-text-secondary selection:text-white min-h-screen flex flex-col">
-  <header
-    class="sticky top-0 z-50 bg-surface-muted md:bg-surface-muted/80 backdrop-blur-md border-b border-border-default/10 py-2">
-    <div class="max-w-[1400px] mx-auto px-4 md:px-10 flex items-center justify-between">
-      <a href="./" class="flex flex-col md:flex-row md:items-baseline md:gap-2 group focus:outline-none"
-        aria-label="Tommy Chi Services, back to top">
-        <span
-          class="font-bold text-[1.5rem] leading-none tracking-tight text-border-default transition-colors group-hover:text-text-secondary">
-          Tommy Chi
-        </span>
-        <span class="hidden md:inline text-caption text-text-secondary">Design Services</span>
-      </a>
+<body>
+  <site-header services="zh" base="../" home></site-header>
 
-      <div class="flex items-center gap-2">
-        <!-- Desktop Nav Menu -->
-        <nav class="hidden md:flex items-center gap-2" aria-label="Main navigation">
-          <a href="#services"
-            class="px-3 py-2 text-base border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors duration-300">Services</a>
-          <a href="#process"
-            class="px-3 py-2 text-base border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors duration-300">Process</a>
-          <a href="#work"
-            class="px-3 py-2 text-base border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors duration-300">Work</a>
-          <a href="#contact"
-            class="px-3 py-2 text-base bg-border-default text-white border border-border-default rounded-xs hover:bg-text-secondary hover:border-text-secondary transition-colors duration-300">Contact</a>
-        </nav>
-
-        <!-- Language switch -->
-        <div class="flex items-center text-caption font-semibold border border-border-default/20 rounded-xs overflow-hidden"
-          aria-label="Language">
-          <span class="px-3 py-2 bg-border-default text-white" aria-current="true">EN</span>
-          <a href="zh/" hreflang="zh-Hant" lang="zh-Hant" class="px-3 py-2 hover:bg-border-default/5 transition-colors">中文</a>
-        </div>
-
-        <!-- Mobile Nav Toggle Button -->
-        <button id="mobile-menu-btn"
-          class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg focus:outline-none hover:bg-border-default/5"
-          aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
-          <svg id="menu-icon" class="w-6 h-6 text-border-default" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg id="close-icon" class="w-6 h-6 text-border-default hidden" fill="none" stroke="currentColor"
-            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav Menu Panel -->
-    <div id="mobile-menu"
-      class="hidden md:hidden fixed left-0 right-0 top-[57px] bg-surface-muted px-4 py-6 flex flex-col gap-3 shadow-xl transition-all duration-300 z-40 h-[calc(100vh-57px)] overflow-y-auto">
-      <nav class="flex flex-col gap-3" aria-label="Mobile navigation">
-        <a href="#services"
-          class="mobile-nav-link block text-center py-3 border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors">Services</a>
-        <a href="#process"
-          class="mobile-nav-link block text-center py-3 border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors">Process</a>
-        <a href="#work"
-          class="mobile-nav-link block text-center py-3 border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors">Work</a>
-        <a href="#faq"
-          class="mobile-nav-link block text-center py-3 border border-border-default rounded-xs hover:bg-border-default hover:text-white transition-colors">FAQ</a>
-        <a href="https://cal.com/tommychi" target="_blank" rel="noopener noreferrer"
-          class="mobile-nav-link block text-center py-3 bg-border-default text-white rounded-xs hover:bg-text-secondary transition-colors font-medium">Book a 30-min call ↗</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="home" class="flex-grow max-w-[1400px] mx-auto px-4 md:px-10 w-full flex flex-col gap-3">
-
+  <main id="home">
     <!-- Hero -->
-    <section class="pt-10 pb-10 md:pt-20 md:pb-20 flex flex-col gap-4">
-      <span class="text-caption font-semibold tracking-wider uppercase text-text-secondary">Available for freelance projects</span>
-      <h1 class="font-semibold leading-tight max-w-[1000px] text-border-default">
-        UX and design systems for complex B2B SaaS and government portals.
-      </h1>
-      <h3 class="font-medium text-text-tertiary max-w-[760px]">
-        I help teams turn messy, regulated workflows into clear products — accessible to WCAG 2.2 AA, ready for engineering, and fast to validate with AI-accelerated prototypes.
-      </h3>
-      <div class="flex flex-col sm:flex-row gap-2 mt-2">
-        <a href="https://cal.com/tommychi" target="_blank" rel="noopener noreferrer"
-          class="px-6 py-3 font-semibold bg-border-default text-white border border-border-default rounded-xs hover:bg-text-secondary hover:border-text-secondary text-center transition-all duration-300 shadow-sm hover:shadow-md">
-          Book a 30-min call ↗
-        </a>
-        <a href="mailto:gtommy0612@gmail.com?subject=Project%20inquiry"
-          class="px-6 py-3 font-semibold border border-border-default rounded-xs hover:bg-border-default hover:text-white text-center transition-all duration-300">
-          Email me
-        </a>
-      </div>
-      <ul class="flex flex-wrap gap-x-6 gap-y-2 mt-6 text-text-tertiary">
-        <li>✓ 5 years in enterprise UX</li>
-        <li>✓ PMP® certified</li>
-        <li>✓ WCAG 2.2 AA specialist</li>
-        <li>✓ English &amp; Mandarin</li>
-      </ul>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="py-10 flex flex-col gap-6">
-      <h2 class="font-medium tracking-tight text-border-default">Services</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-        <article class="bg-white rounded-lg p-6 md:p-8 flex flex-col gap-3 shadow-sm">
-          <span class="text-caption font-semibold tracking-wider uppercase text-text-secondary">01 · Audit &amp; Redesign</span>
-          <h3 class="text-[1.25rem] lg:text-[1.5rem] font-bold">UX Audit &amp; Redesign</h3>
-          <p class="text-text-tertiary text-body leading-relaxed">
-            A heuristic and task-flow review of your product, followed by a prioritized redesign of the flows that matter most. Typical result: fewer steps, fewer support tickets.
-          </p>
-          <p class="text-caption text-text-secondary">Deliverables: audit report, redesigned flows, clickable prototype</p>
-        </article>
-
-        <article class="bg-white rounded-lg p-6 md:p-8 flex flex-col gap-3 shadow-sm">
-          <span class="text-caption font-semibold tracking-wider uppercase text-text-secondary">02 · Design System</span>
-          <h3 class="text-[1.25rem] lg:text-[1.5rem] font-bold">Design System + WCAG 2.2 AA</h3>
-          <p class="text-text-tertiary text-body leading-relaxed">
-            Tokens, components, and documentation in Figma, aligned with your front-end code — built accessible from the start rather than patched later.
-          </p>
-          <p class="text-caption text-text-secondary">Deliverables: Figma library, token spec, accessibility checklist</p>
-        </article>
-
-        <article class="bg-white rounded-lg p-6 md:p-8 flex flex-col gap-3 shadow-sm">
-          <span class="text-caption font-semibold tracking-wider uppercase text-text-secondary">03 · Prototype</span>
-          <h3 class="text-[1.25rem] lg:text-[1.5rem] font-bold">AI-Accelerated Prototyping</h3>
-          <p class="text-text-tertiary text-body leading-relaxed">
-            High-fidelity, clickable prototypes in days, not weeks — for bids, investor demos, or validating an idea with real users before you build.
-          </p>
-          <p class="text-caption text-text-secondary">Deliverables: interactive prototype, demo script, next-step backlog</p>
-        </article>
-
-        <article class="bg-white rounded-lg p-6 md:p-8 flex flex-col gap-3 shadow-sm">
-          <span class="text-caption font-semibold tracking-wider uppercase text-text-secondary">04 · Consulting</span>
-          <h3 class="text-[1.25rem] lg:text-[1.5rem] font-bold">Product &amp; PM Consulting</h3>
-          <p class="text-text-tertiary text-body leading-relaxed">
-            Scope definition, requirement synthesis, and stakeholder alignment for teams that need a design-minded PM partner for a defined period.
-          </p>
-          <p class="text-caption text-text-secondary">Deliverables: PRD / user stories, roadmap, workshop facilitation</p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- Process -->
-    <section id="process" class="py-10 flex flex-col gap-6">
-      <h2 class="font-medium tracking-tight text-border-default">How we work together</h2>
-      <ol class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <li class="flex flex-col gap-2 border-t border-border-default pt-4">
-          <span class="text-caption font-semibold text-text-secondary">Step 1</span>
-          <h4 class="font-bold">Discovery</h4>
-          <p class="text-text-tertiary text-body leading-relaxed">A free 30-minute call to understand your goals, users, constraints, and timeline.</p>
-        </li>
-        <li class="flex flex-col gap-2 border-t border-border-default pt-4">
-          <span class="text-caption font-semibold text-text-secondary">Step 2</span>
-          <h4 class="font-bold">Proposal &amp; quote</h4>
-          <p class="text-text-tertiary text-body leading-relaxed">Within a few business days: scope, deliverables, milestones, and a fixed or phased price.</p>
-        </li>
-        <li class="flex flex-col gap-2 border-t border-border-default pt-4">
-          <span class="text-caption font-semibold text-text-secondary">Step 3</span>
-          <h4 class="font-bold">Design &amp; iterate</h4>
-          <p class="text-text-tertiary text-body leading-relaxed">Weekly check-ins with work in progress you can click through and comment on.</p>
-        </li>
-        <li class="flex flex-col gap-2 border-t border-border-default pt-4">
-          <span class="text-caption font-semibold text-text-secondary">Step 4</span>
-          <h4 class="font-bold">Handoff</h4>
-          <p class="text-text-tertiary text-body leading-relaxed">Developer-ready specs and files, plus a walkthrough so your team can carry it forward.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Selected work -->
-    <section id="work" class="py-10 flex flex-col gap-5">
-      <h2 class="font-medium tracking-tight text-border-default">Selected work</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
-
-        <a href="../us-state-gov-ai-bid-prototype.html">
-          <article class="group flex flex-col gap-2">
-            <div class="aspect-video w-full overflow-hidden rounded-lg bg-white flex items-center justify-center relative">
-              <img src="../assets/us-state-gov-ai-bid-prototype/cover.png" alt="AI-Augmented Bid Prototype">
-              <div class="absolute inset-0 bg-border-default/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-            <div class="flex justify-between items-baseline mt-1 font-medium tracking-wide text-text-tertiary">
-              <span>U.S. State Government — Bid Prototype</span>
-              <span>2026</span>
-            </div>
-            <h3 class="font-bold text-border-default group-hover:text-text-secondary transition-colors mt-0.5 leading-snug">
-              Winning a $1.6M+ US State Government Bid: AI-Accelerated Prototyping in 48 Hours
-            </h3>
-          </article>
-        </a>
-
-        <a href="../us-state-gov-public-records-redesign.html">
-          <article class="group flex flex-col gap-2">
-            <div class="aspect-video w-full overflow-hidden rounded-lg bg-white flex items-center justify-center relative">
-              <img src="../assets/us-state-gov-public-records-redesign/cover.png" alt="Public Records System Redesign">
-              <div class="absolute inset-0 bg-border-default/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </div>
-            <div class="flex justify-between items-baseline mt-1 font-medium tracking-wide text-text-tertiary">
-              <span>U.S. State Government — Public Records Portal</span>
-              <span>2024–2025</span>
-            </div>
-            <h3 class="font-bold text-border-default group-hover:text-text-secondary transition-colors mt-0.5 leading-snug">
-              Rebuilding an Old State Records Portal: Checkout from 6 Pages to 3
-            </h3>
-          </article>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="py-10 flex flex-col gap-5">
-      <h2 class="font-medium tracking-tight text-border-default">FAQ</h2>
-      <div class="flex flex-col divide-y divide-border-default/10 border-y border-border-default/10">
-        <details class="group py-5">
-          <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-[1.125rem]">
-            How long does a typical project take?
-            <span class="text-text-secondary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-text-tertiary leading-relaxed max-w-[760px]">
-            A focused prototype can take 1–2 weeks; a UX audit and redesign of core flows usually 4–8 weeks; a design system depends on the number of components. You'll get a concrete timeline in the proposal.
-          </p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-[1.125rem]">
-            How do you price your work?
-            <span class="text-text-secondary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-text-tertiary leading-relaxed max-w-[760px]">
-            Most projects are a fixed price per phase, agreed up front. Ongoing support is available on a monthly retainer. <!-- TODO(Tommy): add price range, e.g. "Projects typically start from USD X,XXX." --><span class="text-text-secondary">[Price range — to be added]</span>
-          </p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-[1.125rem]">
-            Do you work remotely and across time zones?
-            <span class="text-text-secondary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-text-tertiary leading-relaxed max-w-[760px]">
-            Yes. I'm based in Taiwan (GMT+8) and work day to day with U.S. stakeholders, using async updates plus a few overlapping hours each week for live sessions.
-          </p>
-        </details>
-        <details class="group py-5">
-          <summary class="flex justify-between items-center cursor-pointer list-none font-semibold text-[1.125rem]">
-            Can you work with our existing engineering team?
-            <span class="text-text-secondary transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-          </summary>
-          <p class="mt-3 text-text-tertiary leading-relaxed max-w-[760px]">
-            That's the norm. I write HTML/CSS/JS myself, so specs and tokens are mapped to how your front end is actually built.
-          </p>
-        </details>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <footer id="contact" class="py-6 flex flex-col gap-5 mt-16 md:gap-6">
-      <div class="bg-white rounded-lg p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
-        <div>
-          <h2 class="font-medium">Have a project in mind?</h2>
-          <h4 class="font-normal text-text-tertiary mb-0">Tell me about it — I'll reply within two business days.</h4>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2 shrink-0">
-          <a href="https://cal.com/tommychi" target="_blank" rel="noopener noreferrer"
-            class="px-6 py-3 font-semibold bg-border-default text-white border border-border-default rounded-xs hover:bg-text-secondary hover:border-text-secondary text-center transition-all duration-300">
-            Book a 30-min call ↗
-          </a>
-          <a href="mailto:gtommy0612@gmail.com?subject=Project%20inquiry"
-            class="px-6 py-3 font-semibold border border-border-default rounded-xs hover:bg-border-default hover:text-white text-center transition-all duration-300">
-            Email me
+    <div class="-mt-16 pt-16 px-6 bg-surface flex items-center justify-center" style="min-height: clamp(600px, 92svh, 900px)">
+      <section aria-labelledby="intro-h" class="max-w-[1200px] flex flex-col items-center text-center gap-6 pt-12 pb-16">
+        <h1 id="intro-h" class="font-semibold leading-[1.12] tracking-[-0.03em] max-w-[16ch]" style="font-size: clamp(36px, 6vw, 72px); text-wrap: balance">
+          讓標案簡報、產品設計、英文官網，都拿得出手。
+        </h1>
+        <p class="text-lead text-muted max-w-[34em]" style="text-wrap: balance">我是 Tommy，5 年經驗的資深產品設計師，用 AI 加速做出能點、能用的設計。三個方案都從免費的第一步開始，價格寫在下面，看過再決定。</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="#packages" class="pill pill-ink">看三個方案</a>
+          <a href="https://cal.com/tommychi" target="_blank" rel="noopener noreferrer" class="pill pill-white">預約 30 分鐘諮詢
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
           </a>
         </div>
-      </div>
-      <div class="flex items-center gap-4 flex-wrap justify-start text-[1.25rem]">
-        <a href="https://linkedin.com/in/tommychi" target="_blank" rel="noopener noreferrer"
-          class="hover:text-text-secondary transition-colors">LinkedIn ↗</a>
-        <a href="https://www.behance.net/godiswonderful" target="_blank" rel="noopener noreferrer"
-          class="hover:text-text-secondary transition-colors">Behance ↗</a>
-        <a href="../index.html" class="hover:text-text-secondary transition-colors">Portfolio ↗</a>
-      </div>
-      <span class="mt-10">© Tommy Chi Design 2026</span>
-    </footer>
+        <ul class="flex flex-wrap justify-center gap-2 pt-6" aria-label="資歷">
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 年企業級 UX 經驗</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PMP® 專案管理認證</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WCAG 2.2 AA 無障礙</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>中英雙語</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="max-w-[1200px] mx-auto px-6">
+      <!-- Packages -->
+      <section id="packages" aria-labelledby="packages-h" class="pt-section-lg">
+        <h2 id="packages-h" class="two-tone max-w-[24ch]">三個方案。<span>都從免費的第一步開始。</span></h2>
+        <div class="mt-12 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr))">
+
+          <!-- A -->
+          <article id="bid" aria-labelledby="bid-h" class="bg-surface rounded-tile p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <p class="cap">A · 投標原型包</p>
+              <h3 id="bid-h" class="text-h3">讓評選委員點得到你的規劃</h3>
+              <p class="text-muted"><strong class="font-semibold text-ink">適合：</strong>投政府資訊服務標案的系統廠商。評選簡報只有 15–20 分鐘，大家都放截圖和架構圖，委員很難看出差別。</p>
+            </div>
+            <dl class="flex flex-col border-t border-surface-3">
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>免費 RFP 評估</span><span class="tabular-nums">NT$0</span></dt>
+                <dd class="text-muted">30 分鐘看你正在投的 RFP，告訴你原型能展示哪些重點。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>原型包</span><span class="tabular-nums">NT$28,000</span></dt>
+                <dd class="text-muted">從 RFP 整理角色與主要流程，做成可點擊的 HTML 原型，附 3 分鐘展示腳本，含 1 次修改。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>得標後設計延續</span><span class="tabular-nums">NT$450／小時</span></dt>
+                <dd class="text-muted">畫面、元件、交付工程，依實際時數計費。</dd>
+              </div>
+            </dl>
+            <p class="text-muted">做過：<strong class="proof">48 小時</strong>交付可點擊原型，協助團隊贏得 <strong class="proof">US$1.6M+</strong> 美國州政府標案，概念時間縮短 <strong class="proof">60%</strong>。</p>
+            <p class="cap">請在截標前 10 天以上聯繫，不接 48 小時急件。</p>
+            <a href="mailto:gtommy0612@gmail.com?subject=%E6%8A%95%E6%A8%99%E5%8E%9F%E5%9E%8B%E8%AB%AE%E8%A9%A2" class="pill pill-white justify-center mt-auto">預約免費 RFP 評估</a>
+          </article>
+
+          <!-- B -->
+          <article id="part-time" aria-labelledby="part-time-h" class="bg-surface rounded-tile p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <p class="cap">B · 資深設計兼職</p>
+              <h3 id="part-time-h" class="text-h3">找到人之前，設計先動起來</h3>
+              <p class="text-muted"><strong class="font-semibold text-ink">適合：</strong>50 人以下、正在招 UI/UX 設計師的公司。招人要 1–3 個月，請到的多半也需要有人帶。</p>
+            </div>
+            <dl class="flex flex-col border-t border-surface-3">
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>免費健檢</span><span class="tabular-nums">NT$0</span></dt>
+                <dd class="text-muted">挑出你的網站或 App 3 個問題，附 1 張改善畫面。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>付費試做（2 週）</span><span class="tabular-nums">NT$9,000</span></dt>
+                <dd class="text-muted">解決健檢裡的 1 個問題，交付可點擊原型或設計稿。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>月約</span><span class="tabular-nums">NT$26,000 起</span></dt>
+                <dd class="text-muted">每月 60 小時 NT$26,000，或 80 小時 NT$34,000，每週 1 次線上會議。</dd>
+              </div>
+            </dl>
+            <p class="text-muted">做過：州政府系統流程從 <strong class="proof">6 頁縮到 3 頁</strong>，通過 WCAG 2.2 AA 驗收；登入模組前端開發時間縮短 <strong class="proof">67%</strong>。</p>
+            <p class="cap">月薪 5 萬的正職，加上勞健保、勞退和年終，公司每月實際成本約 6 萬。80 小時月約不到六成的錢，而且下週就能開始。免費健檢每月限 3 家。</p>
+            <a href="mailto:gtommy0612@gmail.com?subject=%E8%A8%AD%E8%A8%88%E5%85%BC%E8%81%B7%E8%AB%AE%E8%A9%A2" class="pill pill-white justify-center mt-auto">申請免費健檢</a>
+          </article>
+
+          <!-- C -->
+          <article id="website" aria-labelledby="website-h" class="bg-surface rounded-tile p-8 flex flex-col gap-6">
+            <div class="flex flex-col gap-2">
+              <p class="cap">C · 外銷英文官網改版</p>
+              <h3 id="website-h" class="text-h3">別讓海外詢價在手機上流失</h3>
+              <p class="text-muted"><strong class="font-semibold text-ink">適合：</strong>靠英文官網接海外詢價的製造商與貿易商。買家用手機比較供應商，跑版、找不到規格、只能寄 Email 詢價，單就流掉了。</p>
+            </div>
+            <dl class="flex flex-col border-t border-surface-3">
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>免費健檢</span><span class="tabular-nums">NT$0</span></dt>
+                <dd class="text-muted">用手機和電腦看你的官網，列出 3 個讓海外買家流失的問題，附 1 張改善後的首頁或產品頁。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>官網改版（6 週）</span><span class="tabular-nums">NT$48,000</span></dt>
+                <dd class="text-muted">5–8 頁英文官網：手機與電腦版、產品規格頁、詢價表單、基本 SEO。</dd>
+              </div>
+              <div class="py-4 border-b border-surface-3 flex flex-col gap-1">
+                <dt class="flex justify-between gap-4 font-semibold"><span>月維護</span><span class="tabular-nums">NT$3,000／月</span></dt>
+                <dd class="text-muted">更新內容、上架新產品，每月最多 4 小時。</dd>
+              </div>
+            </dl>
+            <p class="text-muted">做過：為製造業做參展德國 K-Show 的互動 Demo，促成 <strong class="proof">10 家以上</strong>夥伴簽署 MOU，創造 <strong class="proof">NT$125 萬</strong>初步營收。</p>
+            <p class="cap">我承諾看得到的成果：手機版、規格頁、詢價表單；不保證詢價數量。</p>
+            <a href="mailto:gtommy0612@gmail.com?subject=%E5%AE%98%E7%B6%B2%E5%81%A5%E6%AA%A2" class="pill pill-white justify-center mt-auto">申請官網健檢</a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section id="process" aria-labelledby="process-h" class="pt-40">
+        <h2 id="process-h" class="two-tone max-w-[24ch]">合作流程。<span>每週都看得到進度。</span></h2>
+        <ol class="mt-12 grid gap-x-6 gap-y-10" style="grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr))">
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">01</span>
+            <h3 class="text-label mt-3">免費的第一步</h3>
+            <p class="text-muted">RFP 評估或健檢，你先看到我會怎麼做，不需要任何承諾。</p>
+          </li>
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">02</span>
+            <h3 class="text-label mt-3">確認範疇與報價</h3>
+            <p class="text-muted">照上面的方案價格；範圍不同時，數個工作天內給你範疇、交付項目與時程。</p>
+          </li>
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">03</span>
+            <h3 class="text-label mt-3">設計與每週同步</h3>
+            <p class="text-muted">每週同步進度，提供可直接點擊、留言的原型或設計稿。</p>
+          </li>
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">04</span>
+            <h3 class="text-label mt-3">交付與延續</h3>
+            <p class="text-muted">交付工程能直接用的檔案並線上導覽；需要的話，再接月約或維護。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Selected work -->
+      <section id="work" aria-labelledby="work-h" class="pt-40">
+        <h2 id="work-h" class="two-tone max-w-[24ch]">案例。<span>方案背後的實際成果。</span></h2>
+        <div class="mt-12 grid gap-x-6 gap-y-14" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+          <article class="flex flex-col gap-4">
+            <a href="../us-state-gov-ai-bid-prototype.html?from=services-zh" class="tile aspect-[6/5]" tabindex="-1" aria-hidden="true">
+              <span class="lift"><img src="../assets/us-state-gov-ai-bid-prototype/hero.png" alt="" loading="lazy" class="absolute inset-x-0 top-1/2 -translate-y-1/2 scale-[1.05] w-full h-auto"></span>
+            </a>
+            <div class="flex flex-col gap-1">
+              <p class="cap">對應方案 A · 投標原型包</p>
+              <h3 class="text-h3">48 小時 AI 加速原型，協助拿下 160 萬美元以上的美國州政府標案</h3>
+              <p class="text-muted">產品設計師暨 PM · 美國州政府 · 2026</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-1">
+            <a href="../us-state-gov-ai-bid-prototype.html?from=services-zh" class="pill pill-grey pill-sm">閱讀案例（英文）<span class="sr-only">：48 小時 AI 加速原型</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <a href="../us-state-gov-public-records-redesign.html?from=services-zh" class="tile aspect-[6/5]" tabindex="-1" aria-hidden="true">
+              <span class="lift"><img src="../assets/us-state-gov-public-records-redesign/cover.png" alt="" loading="lazy" class="absolute inset-x-0 top-1/2 -translate-y-1/2 scale-[1.05] w-full h-auto mix-blend-multiply"></span>
+            </a>
+            <div class="flex flex-col gap-1">
+              <p class="cap">對應方案 B · 資深設計兼職</p>
+              <h3 class="text-h3">重建老舊的州政府紀錄入口網站：結帳從 6 頁縮減為 3 頁</h3>
+              <p class="text-muted">產品設計師暨 PM · 美國州政府 · 2024–2025</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-1">
+            <a href="../us-state-gov-public-records-redesign.html?from=services-zh" class="pill pill-grey pill-sm">閱讀案例（英文）<span class="sr-only">：州政府紀錄入口網站改版</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <a href="work/ace-dental.html" class="tile aspect-[6/5]" tabindex="-1" aria-hidden="true">
+              <span class="lift"><img src="../assets/work/ace-dental/cover.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left"></span>
+            </a>
+            <div class="flex flex-col gap-1">
+              <p class="cap">對應方案 C · 官網設計</p>
+              <h3 class="text-h3">才緻牙科中心官網：服務、門診時間與分店一眼找到</h3>
+              <p class="text-muted">UI/UX 設計（與 Flowtura 合作）· 香港牙科診所 · 2024</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-1">
+            <a href="work/ace-dental.html" class="pill pill-grey pill-sm">看作品<span class="sr-only">：才緻牙科中心官網</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <a href="work/cuhk-innoport.html" class="tile aspect-[6/5]" tabindex="-1" aria-hidden="true">
+              <span class="lift"><img src="../assets/work/cuhk-innoport/cover.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left"></span>
+            </a>
+            <div class="flex flex-col gap-1">
+              <p class="cap">對應方案 C · 官網設計</p>
+              <h3 class="text-h3">香港中文大學 InnoPort 官網：活動、場地與創業資源從首頁找得到</h3>
+              <p class="text-muted">UI/UX 設計 · 大學創新創業基地 · 2024</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-1">
+            <a href="work/cuhk-innoport.html" class="pill pill-grey pill-sm">看作品<span class="sr-only">：香港中文大學 InnoPort 官網</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </article>
+          <article class="flex flex-col gap-4">
+            <a href="work/bford-school.html" class="tile aspect-[6/5]" tabindex="-1" aria-hidden="true">
+              <span class="lift"><img src="../assets/work/bford-school/cover.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-left"></span>
+            </a>
+            <div class="flex flex-col gap-1">
+              <p class="cap">對應方案 C · 官網設計</p>
+              <h3 class="text-h3">福德學校官網：通告、入學資訊與 eClass 一進首頁就有</h3>
+              <p class="text-muted">UI/UX 設計 · 香港小學 · 2024</p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-1">
+            <a href="work/bford-school.html" class="pill pill-grey pill-sm">看作品<span class="sr-only">：福德學校官網</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            </div>
+          </article>
+        </div>
+        <a href="work/works.html" class="pill pill-grey mt-12">查看全部作品
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" aria-labelledby="faq-h" class="pt-40">
+        <h2 id="faq-h" class="two-tone">常見問題</h2>
+        <div class="mt-12 border-b border-hair">
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              價格怎麼算？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">三個方案都是上面寫的固定價格，開始前確認範疇。需求跟方案不同時另外報價，以每小時 NT$450 起計。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              免費健檢有什麼條件？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">沒有附帶條件，看完不合作也沒關係。為了把每一份做好，免費健檢每月只接 3 家，額滿就排到下個月。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              多快可以開始？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">投標原型包需要在截標前 10 天以上聯繫；兼職月約確認後下週就能開始，同一時間只接 1 家月約；官網改版約 6 週交付。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              可以遠端合作嗎？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">可以。我在台灣（GMT+8），日常就與美國團隊遠端合作，以非同步更新為主，每週安排固定時段線上討論。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              可以和我們現有的工程團隊合作嗎？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">這是最常見的合作方式。我自己會寫 HTML/CSS/JS，規格與 token 會對應你們前端實際的架構。</p>
+          </details>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <!-- Interactivity mobileMenuBtn Script -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const menuIcon = document.getElementById('menu-icon');
-      const closeIcon = document.getElementById('close-icon');
-      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  <site-footer services="zh" base="../"></site-footer>
 
-      function toggleMenu() {
-        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
-        mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
-        mobileMenu.classList.toggle('hidden');
-        menuIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
-      }
-
-      mobileMenuBtn.addEventListener('click', toggleMenu);
-
-      mobileNavLinks.forEach(link => {
-        link.addEventListener('click', () => {
-          if (!mobileMenu.classList.contains('hidden')) {
-            toggleMenu();
-          }
-        });
-      });
-    });
-  </script>
-
+  <script src="../assets/js/site.js"></script>
 </body>
 
 </html>

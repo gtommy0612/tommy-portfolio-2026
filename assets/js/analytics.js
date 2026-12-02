@@ -2,7 +2,7 @@
 // Spec and how to read the data: docs/analytics-plan.md
 //
 // Usage: <script src="assets/js/analytics.js" defer></script> in every page's <head>
-// (../assets/... from services/, ../../assets/... from services/zh/).
+// (../assets/... from services/, ../../assets/... from services/work/).
 //
 // No per-link setup needed: clicks are classified from the link's href and where it sits
 // (nav / mobile_nav / footer / section id). Override with data-location="..." or

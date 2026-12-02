@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>福德學校官網｜Tommy Chi 設計接案服務</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+  <meta name="description" content="替香港一所天主教小學設計中文官網：家長找得到最新通告和入學資訊，學生一進首頁就能登入 eClass。">
+
+  <!-- Google Fonts - Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/css/e3.css">
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/analytics.js" defer></script>
+</head>
+
+<body>
+  <site-header services="zh" base="../../"></site-header>
+
+  <main id="top">
+    <!-- 1. 標題區 -->
+    <div class="cs-hero" style="background: var(--page)">
+      <div class="wrap">
+        <p class="cap">官網 · 小學 · 2024</p>
+        <h1 class="cs-title">福德學校官網</h1>
+        <p class="mt-6 text-lead text-muted" style="max-width: 50ch">替香港一所天主教小學設計中文官網：家長找得到最新通告和入學資訊，學生一進首頁就能登入 eClass。</p>
+
+        <dl class="cs-facts" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+          <div>
+            <dt class="cap">我的角色</dt>
+            <dd>UI/UX 設計</dd>
+          </div>
+          <div>
+            <dt class="cap">範圍</dt>
+            <dd>官網介面設計；手機與電腦版</dd>
+          </div>
+          <div>
+            <dt class="cap">網站</dt>
+            <dd><a href="https://bfordms.edu.hk/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">bfordms.edu.hk</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- 2. 主視覺 -->
+      <figure class="tile cs-cover" style="margin-top: 0">
+        <img src="../../assets/work/bford-school/cover.jpg" alt="福德學校官網：上方導覽列和校訓跑馬燈，左邊是最新消息清單，右邊是 eClass 登入框和學校簡介、校長的話、學校概覽、入學事宜四個入口">
+      </figure>
+
+      <!-- 3. 背景 -->
+      <section class="pt-section" aria-labelledby="about-h">
+        <h2 id="about-h" class="two-tone">背景</h2>
+        <div class="prose">
+          <p>福德學校是位於九龍東頭邨的天主教小學。官網的訪客主要有三種：在校生家長、準備報讀小一的家長，還有每天要登入 eClass 的學生和老師。</p>
+          <p>家長最常回來看的是通告和入學安排，這些資訊要一眼找到，不用翻選單。</p>
+          <p>我負責 UI/UX 設計：首頁左邊是最新消息清單，右邊放 eClass 登入和四個常用入口；下面依序是學校介紹、相片集、幼小銜接和文件下載。顏色用學校的藍和黃，插畫風格配合小學的氣氛。</p>
+        </div>
+      </section>
+
+      <!-- 4. 畫面 -->
+      <section class="pt-section" aria-labelledby="screens-h">
+        <h2 id="screens-h" class="two-tone">畫面</h2>
+        <div class="shots">
+          <figure class="tile shot is-free is-raw"><img src="../../assets/work/bford-school/news.jpg" alt="最新消息清單，每則一行並附箭頭按鈕；右邊是 eClass 登入框和四個圖片入口" loading="lazy"></figure>
+          <p class="cap mt-3">最新消息和 eClass 並排：家長看通告，學生和老師直接登入，兩邊互不干擾。</p>
+
+          <figure class="tile shot is-free is-raw"><img src="../../assets/work/bford-school/transition.jpg" alt="幼小銜接區的四張插畫卡片（小一入學須知、校園環境、課程銜接、小一生活），下方是文件連結區的三張卡片" loading="lazy"></figure>
+          <p class="cap mt-3">幼小銜接：給準備升小一的家長，四張插畫卡片分好主題；下方集中放表格和文件下載。</p>
+
+          <figure class="tile shot is-free is-inset"><img src="../../assets/work/bford-school/mobile.jpg" alt="手機版最新消息：每則通告一行，標題太長時自動換行" loading="lazy" style="max-width: 375px; border-radius: 12px; box-shadow: 0 0 0 1px var(--hair)"></figure>
+          <p class="cap mt-3">手機版：消息清單改成全寬，長標題換行顯示，不會被截掉。</p>
+        </div>
+
+        <!-- 5. 網站連結 -->
+        <div class="mt-8 flex flex-col items-start gap-3">
+          <a href="https://bfordms.edu.hk/" target="_blank" rel="noopener noreferrer" class="pill pill-ink">造訪網站
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <p class="cap">設計於 2024 年交付。截圖為 2026 年 12 月的線上版本，網站內容由學校持續更新。為保護學生隱私，這裡不放有學生的照片。</p>
+        </div>
+      </section>
+
+      <!-- 6. 結尾 -->
+      <nav class="cs-next" aria-label="更多作品">
+        <a href="works.html" class="pill pill-grey pill-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          全部作品
+        </a>
+        <a href="../../us-state-gov-ai-bid-prototype.html?from=services-zh" class="cs-next-card">
+          <span class="cap">下一件 →</span>
+          <span class="label">48 小時 AI 加速原型，協助拿下美國州政府標案</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <site-footer services="zh" base="../../"></site-footer>
+
+  <button type="button" class="to-top" data-to-top aria-label="回到頂端">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="../../assets/js/site.js"></script>
+</body>
+
+</html>

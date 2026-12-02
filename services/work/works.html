@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>作品｜Tommy Chi 設計接案服務</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+  <meta name="description" content="Tommy Chi 設計過的官網、政府標案、App 與 Dashboard，可依類型與產業篩選。">
+
+  <!-- Google Fonts - Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/css/e3.css">
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/analytics.js" defer></script>
+  <!-- Work data: edit assets/js/works-zh.js to add a project -->
+  <script src="../../assets/js/works-zh.js"></script>
+</head>
+
+<body>
+  <site-header services="zh" base="../../"></site-header>
+
+  <main id="top" class="wrap">
+    <section aria-labelledby="work-h" class="pt-section">
+      <h1 id="work-h" class="two-tone max-w-[24ch]">作品。<span>不同產業的官網、標案系統與 App。</span></h1>
+
+      <div class="filters" data-filters>
+        <div class="filter-row" role="group" aria-labelledby="f-type">
+          <span id="f-type" class="cap">類型</span>
+        </div>
+        <div class="filter-row" role="group" aria-labelledby="f-industry">
+          <span id="f-industry" class="cap">產業</span>
+        </div>
+      </div>
+
+      <p class="mt-8 cap" data-count aria-live="polite"></p>
+
+      <!-- Fixed columns (not auto-fit) so cards keep the same size whatever the filter leaves -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14" data-grid></div>
+
+      <div class="mt-6 tile p-12 flex flex-col items-start gap-4" data-empty hidden>
+        <p class="label">這個組合目前沒有作品。</p>
+        <button type="button" class="pill pill-white pill-sm" data-clear>清除篩選</button>
+      </div>
+
+      <noscript>
+        <ul class="mt-6 flex flex-col gap-3">
+          <li><a class="flink" href="ace-dental.html">才緻牙科中心官網</a></li>
+          <li><a class="flink" href="cuhk-innoport.html">香港中文大學 InnoPort 官網</a></li>
+          <li><a class="flink" href="bford-school.html">福德學校官網</a></li>
+          <li><a class="flink" href="../../us-state-gov-ai-bid-prototype.html?from=services-zh">48 小時 AI 加速原型</a></li>
+          <li><a class="flink" href="../../us-state-gov-public-records-redesign.html?from=services-zh">州政府紀錄入口網站改版</a></li>
+        </ul>
+      </noscript>
+    </section>
+  </main>
+
+  <site-footer services="zh" base="../../"></site-footer>
+
+  <script>
+    (function () {
+      var BASE = '../../';
+      var works = window.WORKS_ZH || [];
+      var groups = { type: '類型', industry: '產業' };
+      var state = { type: '', industry: '' };
+      var params = new URLSearchParams(location.search);
+      var arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+      var grid = document.querySelector('[data-grid]');
+      var count = document.querySelector('[data-count]');
+      var empty = document.querySelector('[data-empty]');
+      var rows = document.querySelectorAll('[data-filters] .filter-row');
+
+      // Build one chip row per group; options come from the data, in first-seen order.
+      Object.keys(groups).forEach(function (key, i) {
+        var opts = [];
+        works.forEach(function (w) { if (w[key] && opts.indexOf(w[key]) < 0) opts.push(w[key]); });
+        if (opts.indexOf(params.get(key)) >= 0) state[key] = params.get(key);
+        [''].concat(opts).forEach(function (v) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'fchip';
+          b.textContent = v || '全部';
+          b.dataset.key = key;
+          b.dataset.value = v;
+          b.addEventListener('click', function () { state[key] = v; render(true); });
+          rows[i].appendChild(b);
+        });
+      });
+
+      function card(w) {
+        var href = BASE + w.href;
+        var meta = [w.type, w.industry, w.year].filter(Boolean).map(esc).join(' · ');
+        return '<article class="work-card flex flex-col gap-4">' +
+          '<a href="' + esc(href) + '" class="tile aspect-[4/3]" tabindex="-1" aria-hidden="true">' +
+            '<span class="lift"><img src="' + esc(BASE + w.cover) + '" alt="" loading="lazy" class="absolute inset-x-0 top-1/2 -translate-y-1/2 scale-[1.05] w-full h-auto mix-blend-multiply"></span>' +
+          '</a>' +
+          '<div class="flex flex-col gap-1.5">' +
+            (w.concept ? '<span class="work-tag">2026 視覺重製</span>' : '') +
+            '<p class="cap">' + meta + '</p>' +
+            '<h2 class="label"><a href="' + esc(href) + '">' + esc(w.title) + '</a></h2>' +
+            (w.summary ? '<p class="text-muted">' + esc(w.summary) + '</p>' : '') +
+          '</div>' +
+          '<a href="' + esc(href) + '" class="pill pill-grey pill-sm self-start">看作品<span class="sr-only">：' + esc(w.title) + '</span>' + arrow + '</a>' +
+        '</article>';
+      }
+
+      function render(push) {
+        [].forEach.call(document.querySelectorAll('.fchip'), function (b) {
+          b.setAttribute('aria-pressed', String(state[b.dataset.key] === b.dataset.value));
+        });
+        var list = works.filter(function (w) {
+          return (!state.type || w.type === state.type) && (!state.industry || w.industry === state.industry);
+        });
+        grid.innerHTML = list.map(card).join('');
+        grid.hidden = !list.length;
+        empty.hidden = !!list.length;
+        count.textContent = '共 ' + list.length + ' 件';
+        if (push) {
+          // Keep the filter in the URL so a filtered view can be sent to a client.
+          var q = new URLSearchParams();
+          Object.keys(state).forEach(function (k) { if (state[k]) q.set(k, state[k]); });
+          var s = q.toString();
+          history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
+        }
+      }
+
+      document.querySelector('[data-clear]').addEventListener('click', function () {
+        state = { type: '', industry: '' };
+        render(true);
+        rows[0].querySelector('.fchip').focus();
+      });
+
+      render(false);
+    })();
+  </script>
+  <script src="../../assets/js/site.js"></script>
+</body>
+
+</html>

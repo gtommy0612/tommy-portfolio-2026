@@ -10,9 +10,11 @@ Static HTML + Tailwind CSS (CDN). No build step.
 ├─ about.html                                  # Draft, not linked from nav
 ├─ us-state-gov-public-records-redesign.html   # Case study (URL is shared — don't rename)
 ├─ us-state-gov-ai-bid-prototype.html          # Case study (URL is shared — don't rename)
-├─ services/
-│  ├─ index.html                               # Freelance services page (EN)
-│  └─ zh/index.html                            # Freelance services page (繁體中文)
+├─ services/                                   # Freelance services site (繁體中文, noindex)
+│  ├─ index.html                               # Services page
+│  └─ work/                                    # Filterable work wall; data in assets/js/works-zh.js
+│     ├─ works.html                            # Work wall page
+│     └─ _template.html                        # Lite project page template (copy to <slug>.html)
 └─ assets/
    ├─ js/tailwind-config.js                    # Shared Tailwind theme, loaded by every page
    ├─ js/layout.js                             # Shared E3 header + footer (<site-header>, <site-footer>)
@@ -25,9 +27,9 @@ Static HTML + Tailwind CSS (CDN). No build step.
 ## Two audiences
 
 - **Portfolio** (`/`, case studies): for hiring teams. English only. CTAs: resume, email.
-- **Services** (`/services/`, `/services/zh/`): for freelance clients. English + Traditional Chinese, with a language switch in the header. CTAs: book a call (cal.com), email. Unlisted: nothing in the portfolio links to it, and both pages are `noindex`. Reach it by URL only.
+- **Services** (`/services/`): for freelance clients. Traditional Chinese only (the old English page and the `/services/zh/` folder are in git history). CTAs: book a call (cal.com), email. Unlisted: nothing in the portfolio links to it, and every services page is `noindex`. Reach it by URL only.
 
-The services pages reuse the case-study pages as proof. They link to `../us-state-gov-*.html?from=services-zh` (EN: `?from=services`), which keeps the services header and footer on the case study (see DESIGN.md, Services site).
+The services pages reuse the case-study pages as proof. They link to `../us-state-gov-*.html?from=services-zh` (`../../` from `services/work/`), which keeps the services header and footer on the case study (see DESIGN.md, Services site).
 
 ## Conventions
 

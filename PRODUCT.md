@@ -10,7 +10,7 @@ web
 
 Primary: hiring managers and design leads screening for a **Senior Product Designer**. They skim fast, usually on desktop between other candidates, and need to see impact, judgment and process within seconds before deciding to open a case study or the resume.
 
-Secondary (not served by the homepage): freelance clients, who land on `services/` and `services/zh/`.
+Secondary (not served by the homepage): freelance clients, who land on `services/`.
 
 ## Product Purpose
 
@@ -29,7 +29,7 @@ Remote work between Taiwan and US stakeholders (Logikco, Feb 2023–present). Do
 ## Capabilities and Constraints
 
 - Stack: static HTML + Tailwind (CDN + `assets/js/tailwind-config.js`). Keep it.
-- Homepage copy stays English; Chinese lives only in `services/zh/`.
+- Homepage copy stays English; Chinese lives only in `services/`.
 - Homepage shows two case studies: AI bid prototype (2026) and public records redesign (2025). Client work under NDA (the music-app contract) is not shown anywhere on the site.
 - Contact: gtommy0612@gmail.com, LinkedIn /in/tommychi, Behance godiswonderful, resume PDF at `assets/Resume_TommyChi.pdf`.
 

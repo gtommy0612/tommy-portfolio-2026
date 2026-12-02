@@ -64,10 +64,19 @@
         "rule": "low-contrast",
         "value": "*",
         "files": [
-          "services/zh/index.html"
+          "services/index.html"
         ],
         "createdAt": "2026-11-30T13:00:20.919Z",
         "reason": "Claude, per DESIGN.md: only flagged text is the quiet (#86868B) tone on the two-tone h2 follow-ups (32-48px) and the aria-hidden 40px step numbers; large text needs 3:1 and 3.6:1 passes"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "services/work/works.html"
+        ],
+        "createdAt": "2026-12-02T03:34:40.116Z",
+        "reason": "DESIGN.md rule 3: two-tone heading second tone is quiet (3.6:1) at 32-48px, passes large-text 3:1; same pattern as services/index.html"
       }
     ]
   }

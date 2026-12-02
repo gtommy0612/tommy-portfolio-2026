@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  精簡作品內頁模板（給單純官網、小型案子用）。不連結、不上線。
+  用法：
+    1. 複製成 services/work/<slug>.html。
+    2. 把所有 TODO 換成真實內容；只寫履歷或交付物能證實的事。
+    3. 圖片放 assets/work/<slug>/，來源記到 assets/home/SOURCES.md。
+    4. 在 assets/js/works-zh.js 加一筆，href 設為 'services/work/<slug>.html'。
+    5. 概念／重製作品：.cap 加「2026 視覺重製」，用虛構公司名，不寫成已上線的客戶案。
+    6. 客戶不公開：標題用「產業＋類型」（例：工具機製造商英文官網），刪掉「造訪網站」。
+-->
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>TODO 作品名稱｜Tommy Chi 設計接案服務</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+  <meta name="description" content="TODO 一句話說明">
+
+  <!-- Google Fonts - Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/css/e3.css">
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/analytics.js" defer></script>
+</head>
+
+<body>
+  <site-header services="zh" base="../../"></site-header>
+
+  <main id="top">
+    <!-- 1. 標題區 -->
+    <div class="cs-hero" style="background: var(--page)">
+      <div class="wrap">
+        <p class="cap">TODO 類型 · TODO 產業 · TODO 年份</p>
+        <h1 class="cs-title">TODO 作品名稱</h1>
+        <p class="mt-6 text-lead text-muted" style="max-width: 50ch">TODO 一句話：替誰做了什麼。</p>
+
+        <dl class="cs-facts" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+          <div>
+            <dt class="cap">我的角色</dt>
+            <dd>TODO 例：UI 設計、RWD、切版</dd>
+          </div>
+          <div>
+            <dt class="cap">範圍</dt>
+            <dd>TODO 例：首頁＋6 個內頁、中英雙語</dd>
+          </div>
+          <div>
+            <dt class="cap">網站</dt>
+            <!-- 客戶不公開時改成：<dd class="muted">依保密協議不公開</dd> -->
+            <dd><a href="https://TODO" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">TODO 網域</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- 2. 主視覺：桌機首頁或桌機＋手機合成圖 -->
+      <figure class="tile cs-cover" style="margin-top: 0">
+        <img src="../../assets/work/TODO-slug/cover.webp" alt="TODO 描述畫面內容">
+      </figure>
+
+      <!-- 3. 背景：三句話就好。有可證實的數字才用 <strong class="proof"> -->
+      <section class="pt-section" aria-labelledby="about-h">
+        <h2 id="about-h" class="two-tone">背景</h2>
+        <div class="prose">
+          <p>TODO 客戶是誰（產業即可）。</p>
+          <p>TODO 要解決什麼問題。</p>
+          <p>TODO 我負責什麼、怎麼做。</p>
+        </div>
+      </section>
+
+      <!-- 4. 畫面：桌機 1–2 張、手機 1 張。is-free 保留原始比例，is-raw 保留白底 -->
+      <section class="pt-section" aria-labelledby="screens-h">
+        <h2 id="screens-h" class="two-tone">畫面</h2>
+        <div class="shots">
+          <figure class="tile shot is-free is-raw"><img src="../../assets/work/TODO-slug/desktop-1.webp" alt="TODO" loading="lazy"></figure>
+          <figure class="tile shot is-free is-inset"><img src="../../assets/work/TODO-slug/mobile.webp" alt="TODO" loading="lazy" style="max-width: 375px; border-radius: 12px; box-shadow: 0 0 0 1px var(--hair)"></figure>
+        </div>
+
+        <!-- 5. 網站連結。客戶不公開時整段刪掉 -->
+        <div class="mt-8 flex flex-col items-start gap-3">
+          <a href="https://TODO" target="_blank" rel="noopener noreferrer" class="pill pill-ink">造訪網站
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+          <p class="cap">網站可能已由客戶更新，截圖為交付時的版本。</p>
+        </div>
+      </section>
+
+      <!-- 6. 結尾：回作品牆＋下一件 -->
+      <nav class="cs-next" aria-label="更多作品">
+        <a href="works.html" class="pill pill-grey pill-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          全部作品
+        </a>
+        <a href="TODO-next.html" class="cs-next-card">
+          <span class="cap">下一件 →</span>
+          <span class="label">TODO 下一件作品名稱</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <site-footer services="zh" base="../../"></site-footer>
+
+  <button type="button" class="to-top" data-to-top aria-label="回到頂端">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="../../assets/js/site.js"></script>
+</body>
+
+</html>
