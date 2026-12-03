@@ -12,7 +12,7 @@ Static HTML + Tailwind CSS (CDN). No build step.
 ├─ us-state-gov-ai-bid-prototype.html          # Case study (URL is shared — don't rename)
 ├─ services/                                   # Freelance services site (繁體中文, noindex)
 │  ├─ index.html                               # Services page
-│  └─ work/                                    # Filterable work wall; data in assets/js/works-zh.js
+│  └─ work/                                    # Filterable work wall; data in assets/js/works-zh.js, cards in assets/js/work-cards.js
 │     ├─ works.html                            # Work wall page
 │     └─ _template.html                        # Lite project page template (copy to <slug>.html)
 └─ assets/

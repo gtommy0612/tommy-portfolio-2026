@@ -168,6 +168,19 @@
     } else { seen = true; play(); }
   });
 
+  // Chart draw-in: [data-draw] blocks animate once when 40% visible. No JS or reduced motion = drawn from the start.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var drawIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-drawn'); drawIO.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    [].forEach.call(document.querySelectorAll('[data-draw]'), function (el) {
+      el.classList.add('js-draw');
+      drawIO.observe(el);
+    });
+  }
+
   // Image zoom: figure images (and img[data-zoom]) open in a full-screen <dialog>.
   // Skip linked images and anything marked data-no-zoom (e.g. video posters with an overlay).
   var shots = [].slice.call(document.querySelectorAll('main figure img, img[data-zoom]')).filter(function (img) {

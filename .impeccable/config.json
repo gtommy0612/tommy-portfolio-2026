@@ -77,6 +77,15 @@
         ],
         "createdAt": "2026-12-02T03:34:40.116Z",
         "reason": "DESIGN.md rule 3: two-tone heading second tone is quiet (3.6:1) at 32-48px, passes large-text 3:1; same pattern as services/index.html"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "services/part-time.html"
+        ],
+        "createdAt": "2026-12-03T06:58:43.056Z",
+        "reason": "DESIGN.md sanctions quiet (#86868B) at 24px+; the only hit is the 40px aria-hidden step numerals, same pattern as services/index.html"
       }
     ]
   }

@@ -72,6 +72,29 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 /* Credential tag: a static fact, not an action. Outline instead of fill, 14px regular, check icon. */
 .cred { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgb(29 29 31 / .14); font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--ink); }
 .cred svg { color: var(--muted); flex: none; }
+/* Line icons: inline SVG <use> from a page sprite, 24px (18px .ic-sm), 1.8 stroke in currentColor. .ic-dot is a 48px surface circle behind one. */
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ic-sm { width: 18px; height: 18px; }
+.ic-dot { width: 48px; height: 48px; border-radius: 999px; background: var(--surface); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+/* Savings bar (services B #pricing): a 16px track; .save-pay (ink) is what the client pays, .save-cut (accent hatch) is the share they save.
+   The hatch marks a result, so it is a proof use of accent, not decoration. .save-key is the 14px legend swatch. */
+.save-bar { display: flex; gap: 2px; height: 16px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.save-bar .save-pay { flex: none; }
+.save-bar .save-cut { flex: 1; }
+.save-pay { background: var(--ink); }
+.save-cut { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 7px); box-shadow: inset 0 0 0 1.5px var(--accent); border-radius: 0 999px 999px 0; }
+/* Draw-in: site.js adds .js-draw to [data-draw] only when motion is allowed, then .is-drawn once 40% is on screen.
+   Tracks sweep in left to right, then the pay segment grows, then the hatch fills the rest. */
+.js-draw .save-bar { clip-path: inset(0 100% 0 0 round 999px); transition: clip-path 1000ms var(--ease); }
+.js-draw > :nth-child(2) .save-bar { transition-delay: 120ms; }
+.js-draw .save-pay:not(.save-key) { transform: scaleX(0); transform-origin: left; transition: transform 900ms var(--ease) 450ms; }
+.js-draw .save-cut:not(.save-key) { clip-path: inset(0 100% 0 0); transition: clip-path 900ms var(--ease) 1000ms; }
+.js-draw.is-drawn .save-bar { clip-path: inset(0 0 0 0 round 999px); }
+.js-draw.is-drawn .save-cut:not(.save-key) { clip-path: inset(0 0 0 0); }
+.js-draw.is-drawn .save-pay:not(.save-key) { transform: none; }
+.save-key { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.save-key.save-cut { border-radius: 4px; }
 
 /* Inline screen chip inside a headline */
 .chip { display: inline-block; width: 1.42em; height: .84em; border-radius: .2em; overflow: hidden; vertical-align: -.05em; margin: 0 .04em; background: #FFFFFF; box-shadow: 0 0 0 1px rgb(29 29 31 / .08); }
@@ -80,7 +103,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 /* Tiles */
 .tile { display: block; position: relative; overflow: hidden; background: var(--surface); border-radius: 28px; }
 .lift { position: absolute; inset: 0; display: block; transition: transform .5s var(--ease); }
-a.tile:hover .lift { transform: translateY(-6px); }
+a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 
 /* Type helpers */
 .two-tone { margin: 0; font-weight: 600; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
@@ -245,15 +268,31 @@ a.tile:hover .lift { transform: translateY(-6px); }
 .fchip[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
 .fchip[aria-pressed="true"]:hover { background: var(--ink-hover); }
 .fchip:focus-visible { border-radius: 999px; }
-.work-card h2 a { text-decoration: none; }
-.work-card h2 a:hover { color: var(--muted); }
 .work-tag { align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { .fchip { transition: none; } }
+
+/* Work card: the same card on every services page (work wall, overview #work, B page #work), built by
+   assets/js/work-cards.js from assets/js/works-zh.js. Order: media, 產業 · 年份, 客戶｜title, type tags, one summary line, pill. */
+.work-grid { display: grid; gap: 64px 24px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.work-card { display: flex; flex-direction: column; gap: 16px; }
+.work-media { aspect-ratio: 4 / 3; }
+.work-screen { position: absolute; left: 7%; top: 50%; width: 86%; height: auto; transform: translateY(-50%); border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--hair); }
+.work-media.has-phone .work-screen { left: 6%; width: 76%; }
+.work-phone { position: absolute; right: 6%; bottom: 8%; width: 25%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--hair), 0 16px 32px -12px rgba(29, 29, 31, .28); }
+.work-head { display: flex; flex-direction: column; gap: 4px; }
+.work-title { margin: 0; }
+.work-title a { text-decoration: none; }
+.work-title a:hover { color: var(--muted); }
+.work-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+/* Card tags are static labels, not actions: square-ish corners, tight padding, regular weight, so they never read like the round 看作品 pill. */
+.work-tags .work-tag { padding: 2px 8px; border-radius: 6px; font-weight: 400; line-height: 1.5; }
+.work-tag.is-status { background: transparent; box-shadow: inset 0 0 0 1px rgba(29, 29, 31, .14); }
+.work-more { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px; }
 
 @keyframes e3SheetIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes e3LinkIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet-link, .sheet-foot { animation: none; }
   .menu-btn svg, .lift, .pill, .flink svg, .nav-link { transition: none; }
-  a.tile:hover .lift { transform: none; }
+  a.tile:hover .lift, a:hover > .tile .lift { transform: none; }
 }

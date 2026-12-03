@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>48 小時可點擊投標原型｜Tommy Chi 設計接案服務</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon/apple-touch-icon.png">
+  <meta name="description" content="48 小時把州政府機關的 PDF 做成四種角色都能點的 HTML 原型，協助拿下 US$1.6M+ 標案，得標後 11 週上線。">
+
+  <!-- Google Fonts - Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../../assets/css/e3.css">
+  <script src="../../assets/js/layout.js"></script>
+  <script src="../../assets/js/analytics.js" defer></script>
+</head>
+
+<body>
+  <site-header services="zh" base="../../"></site-header>
+
+  <!-- 中文精簡版。完整版（研究、取捨、可操作 demo）是 /us-state-gov-ai-bid-prototype.html。
+       內容只用英文版和 Case_CN 已確認的事實。 -->
+  <main id="top">
+    <!-- 1. 標題區 -->
+    <div class="cs-hero" style="background: var(--page)">
+      <div class="wrap">
+        <p class="cap">產品原型 · 美國州政府標案 · 2026</p>
+        <h1 class="cs-title">48 小時做出可點擊原型，拿下 US$1.6M+ 州政府標案</h1>
+        <p class="mt-6 text-lead text-muted" style="max-width: 50ch">新的州政府機關、一個團隊沒人做過的五方許可流程，只有 48 小時。上一個規模相近的標案，我們花 5 天做靜態 Figma 畫面，沒有得標。這次我交給機關一份可以實際點過一遍的原型。</p>
+
+        <dl class="cs-facts" style="grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr))">
+          <div>
+            <dt class="cap">我的角色</dt>
+            <dd>產品設計師暨台灣端 PM：設計並做出原型，與美國 PM 確認業務規則，與主管確認範圍</dd>
+          </div>
+          <div>
+            <dt class="cap">時間</dt>
+            <dd>2026 年 1 月 – 4 月：48 小時投標，得標後 11 週設計與開發，已上線</dd>
+          </div>
+          <div>
+            <dt class="cap">團隊</dt>
+            <dd>工程師 3 位 · PM 2 位 · 產品設計師 1 位 · 客服 1 位</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <!-- 2. 主視覺 -->
+      <figure class="tile cs-cover" style="margin-top: 0">
+        <img src="../../assets/us-state-gov-ai-bid-prototype/hero.png" alt="許可申請原型：申請人的申請頁，狀態為等待警長審核，後方是警長的付款與核發畫面">
+      </figure>
+
+      <!-- 3. 成果 -->
+      <section class="pt-section" aria-labelledby="result-h">
+        <h2 id="result-h" class="two-tone">成果</h2>
+        <div class="cards">
+          <div class="stat">
+            <span class="cap">得標金額</span>
+            <span class="stat-num">US$1.6M+</span>
+            <p>和這個州政府機關的第一份合約。</p>
+          </div>
+          <div class="stat">
+            <span class="cap">概念階段</span>
+            <span class="stat-num">5 天 → 48 小時</span>
+            <p>上一個規模相近的標案用了 5 天，只有靜態畫面（−60%）。</p>
+          </div>
+          <div class="stat">
+            <span class="cap">得標後上線</span>
+            <span class="stat-num">11 週</span>
+            <p>工程沿用原型大部分的 token 檔，不用從零開始。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 問題 -->
+      <section class="pt-section" aria-labelledby="about-h">
+        <h2 id="about-h" class="two-tone">問題</h2>
+        <div class="prose">
+          <p>機關要的是一份設計提案。我知道這個標案時截標日已經很近，機關只給 PDF，團隊沒有人做過這個業務領域。</p>
+          <p>一般的設計提案，決標後就沒用了。所以在讀文件之前，我就決定這次不做靜態稿，而是用 Claude Code 做 HTML 可點擊原型：讓機關直接看到我們理解了什麼，得標後也能拿來開發。</p>
+        </div>
+      </section>
+
+      <!-- 5. 做法 -->
+      <section class="pt-section" aria-labelledby="screens-h">
+        <h2 id="screens-h" class="two-tone">做法</h2>
+        <div>
+          <h3 class="cs-sub" style="margin-top: 40px"><span class="cs-sub-cap">01 · 整理規則</span>先把機關文件整理成流程，再畫畫面</h3>
+          <div class="prose">
+            <p>我請 Claude 從機關的 PDF 整理出所有角色、步驟和之間的規則，再自己逐一對照原文確認，才開始畫畫面。</p>
+            <p>整理出來的流程是：申請人先通過警長審查，再上必修課程，最後向經銷商購買；州政府管理者在旁監督與審核。上哪一種課程，取決於申請人填的訓練紀錄。</p>
+          </div>
+          <figure class="tile shot is-free"><img src="../../assets/us-state-gov-ai-bid-prototype/role-map.svg" width="1880" height="680" alt="角色關係圖：申請人送件給警長，警長核准後申請人上課，講師核准後才能購買，經銷商販售；州政府管理者監督全部四個角色並審核課程資格" loading="lazy"></figure>
+          <p class="cap mt-3">角色關係圖（英文）：五方依固定順序作業，這些規則原本只寫在 PDF 裡。</p>
+
+          <h3 class="cs-sub"><span class="cs-sub-cap">02 · 設計 token</span>把既有設計系統轉成 token</h3>
+          <div class="prose">
+            <p>做任何畫面之前，先把公司已上線的設計系統，轉成顏色、字級、間距的 CSS 變數。視覺規則先定好，48 小時做出來的畫面看起來還是同一個產品，得標後工程也能直接沿用這份檔案。</p>
+          </div>
+          <figure class="tile shot is-free"><img src="../../assets/us-state-gov-ai-bid-prototype/design-tokens.svg" width="1920" height="1080" alt="三個區塊：設計系統的主色、字級和 8pt 間距；同樣數值寫成 token 檔裡的 CSS 變數；套用這些 token 的輸入欄位和送出按鈕，標出每個部分用的 token" loading="lazy"></figure>
+          <p class="cap mt-3">從設計系統到 token，再到畫面。</p>
+
+          <h3 class="cs-sub"><span class="cs-sub-cap">03 · 可點擊原型</span>依流程、套 token 做出原型</h3>
+          <div class="prose">
+            <p>用 Claude Code 依我的流程、套上 token 做出 HTML 原型，我用每個角色的身分逐版點過，調整到符合文件規定。範圍只做四個外部角色的主要流程，撤銷核准、報表和設定都不做，這個範圍事先和美國 PM 及主管確認過。</p>
+          </div>
+          <div class="cards" style="margin-top: 32px">
+            <figure class="m-0">
+              <div class="tile shot is-free is-raw" style="margin: 0"><img src="../../assets/us-state-gov-ai-bid-prototype/step-1-applicant.jpg" width="1600" height="832" alt="申請人：填寫個人資料和訓練紀錄、簽名送出，看到申請等待警長審核" loading="lazy"></div>
+              <figcaption class="cap mt-3">1 申請人：填資料和訓練紀錄，簽名送出。</figcaption>
+            </figure>
+            <figure class="m-0">
+              <div class="tile shot is-free is-raw" style="margin: 0"><img src="../../assets/us-state-gov-ai-bid-prototype/step-2-sheriff.jpg" width="1600" height="832" alt="警長：打開待審申請，確認資料和付款後核准" loading="lazy"></div>
+              <figcaption class="cap mt-3">2 警長：確認資料和付款，核准申請。</figcaption>
+            </figure>
+            <figure class="m-0">
+              <div class="tile shot is-free is-raw" style="margin: 0"><img src="../../assets/us-state-gov-ai-bid-prototype/step-3-instructor.jpg" width="1600" height="832" alt="講師：找到申請人、加入課程，登錄課程類型和通過的測驗" loading="lazy"></div>
+              <figcaption class="cap mt-3">3 講師：登錄課程類型和測驗結果。</figcaption>
+            </figure>
+            <figure class="m-0">
+              <div class="tile shot is-free is-raw" style="margin: 0"><img src="../../assets/us-state-gov-ai-bid-prototype/step-4-dealer.jpg" width="1600" height="832" alt="經銷商：輸入申請編號、核發日期、姓氏和測驗日期，販售前確認通過" loading="lazy"></div>
+              <figcaption class="cap mt-3">4 經銷商：販售前確認買方資格。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 學到的 -->
+      <section class="pt-section" aria-labelledby="learn-h">
+        <h2 id="learn-h" class="two-tone">學到的</h2>
+        <div class="prose">
+          <p>投標前沒辦法和機關確認規則。我以為審核後整份申請都會鎖定，開工後機關指出，訓練紀錄審核後還要能修改。修正很小，只是哪些欄位唯讀，但這是 48 小時內確認不了的規則；原型讓機關有具體的東西可以指正。</p>
+          <p>速度把風險移了位置，沒有消除它。下次我會隨原型附一份「不確定的規則」清單，讓猜測在開工前就變成問題，而不是開發中的意外。</p>
+        </div>
+
+        <!-- 7. 英文完整版 -->
+        <div class="mt-8 flex flex-col items-start gap-3">
+          <a href="../../us-state-gov-ai-bid-prototype.html" class="pill pill-ink">看英文完整版
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="cap">英文版有完整的研究與取捨，還有可以實際操作的申請人流程 demo。</p>
+        </div>
+      </section>
+
+      <!-- 8. 結尾 -->
+      <nav class="cs-next" aria-label="更多作品">
+        <a href="works.html" class="pill pill-grey pill-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          全部作品
+        </a>
+        <a href="us-state-gov-public-records-redesign.html" class="cs-next-card">
+          <span class="cap">下一件 →</span>
+          <span class="label">州政府紀錄查詢網站改版</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <site-footer services="zh" base="../../"></site-footer>
+
+  <button type="button" class="to-top" data-to-top aria-label="回到頂端">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="../../assets/js/site.js"></script>
+</body>
+
+</html>

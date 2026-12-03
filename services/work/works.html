@@ -24,6 +24,7 @@
   <script src="../../assets/js/analytics.js" defer></script>
   <!-- Work data: edit assets/js/works-zh.js to add a project -->
   <script src="../../assets/js/works-zh.js"></script>
+  <script src="../../assets/js/work-cards.js"></script>
 </head>
 
 <body>
@@ -31,7 +32,7 @@
 
   <main id="top" class="wrap">
     <section aria-labelledby="work-h" class="pt-section">
-      <h1 id="work-h" class="two-tone max-w-[24ch]">作品。<span>不同產業的官網、標案系統與 App。</span></h1>
+      <h1 id="work-h" class="two-tone max-w-[24ch]">作品。<span>不同產業的官網、系統改版與原型。</span></h1>
 
       <div class="filters" data-filters>
         <div class="filter-row" role="group" aria-labelledby="f-type">
@@ -45,7 +46,7 @@
       <p class="mt-8 cap" data-count aria-live="polite"></p>
 
       <!-- Fixed columns (not auto-fit) so cards keep the same size whatever the filter leaves -->
-      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14" data-grid></div>
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16" data-grid></div>
 
       <div class="mt-6 tile p-12 flex flex-col items-start gap-4" data-empty hidden>
         <p class="label">這個組合目前沒有作品。</p>
@@ -57,8 +58,8 @@
           <li><a class="flink" href="ace-dental.html">才緻牙科中心官網</a></li>
           <li><a class="flink" href="cuhk-innoport.html">香港中文大學 InnoPort 官網</a></li>
           <li><a class="flink" href="bford-school.html">福德學校官網</a></li>
-          <li><a class="flink" href="../../us-state-gov-ai-bid-prototype.html?from=services-zh">48 小時 AI 加速原型</a></li>
-          <li><a class="flink" href="../../us-state-gov-public-records-redesign.html?from=services-zh">州政府紀錄入口網站改版</a></li>
+          <li><a class="flink" href="us-state-gov-ai-bid-prototype.html?from=services-zh">48 小時 AI 加速原型</a></li>
+          <li><a class="flink" href="us-state-gov-public-records-redesign.html?from=services-zh">州政府紀錄入口網站改版</a></li>
         </ul>
       </noscript>
     </section>
@@ -73,8 +74,11 @@
       var groups = { type: '類型', industry: '產業' };
       var state = { type: '', industry: '' };
       var params = new URLSearchParams(location.search);
-      var arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      // Opened from the B page (?from=services-b), cards keep the reader in B; otherwise they belong to the overview.
+      var from = params.get('from') === 'services-b' ? 'services-b' : 'services-zh';
+      var card = function (w) { return window.WorkCards.card(w, { base: BASE, from: from, h: 'h2' }); };
+      // 類型 = a work's tags (several per work, fixed order from WORK_TAGS); 產業 = one value per work.
+      var values = function (w, key) { return key === 'type' ? (w.tags || []) : (w[key] ? [w[key]] : []); };
 
       var grid = document.querySelector('[data-grid]');
       var count = document.querySelector('[data-count]');
@@ -84,7 +88,8 @@
       // Build one chip row per group; options come from the data, in first-seen order.
       Object.keys(groups).forEach(function (key, i) {
         var opts = [];
-        works.forEach(function (w) { if (w[key] && opts.indexOf(w[key]) < 0) opts.push(w[key]); });
+        works.forEach(function (w) { values(w, key).forEach(function (v) { if (opts.indexOf(v) < 0) opts.push(v); }); });
+        if (key === 'type') opts = (window.WORK_TAGS || []).filter(function (t) { return opts.indexOf(t) >= 0; });
         if (opts.indexOf(params.get(key)) >= 0) state[key] = params.get(key);
         [''].concat(opts).forEach(function (v) {
           var b = document.createElement('button');
@@ -98,29 +103,12 @@
         });
       });
 
-      function card(w) {
-        var href = BASE + w.href;
-        var meta = [w.type, w.industry, w.year].filter(Boolean).map(esc).join(' · ');
-        return '<article class="work-card flex flex-col gap-4">' +
-          '<a href="' + esc(href) + '" class="tile aspect-[4/3]" tabindex="-1" aria-hidden="true">' +
-            '<span class="lift"><img src="' + esc(BASE + w.cover) + '" alt="" loading="lazy" class="absolute inset-x-0 top-1/2 -translate-y-1/2 scale-[1.05] w-full h-auto mix-blend-multiply"></span>' +
-          '</a>' +
-          '<div class="flex flex-col gap-1.5">' +
-            (w.concept ? '<span class="work-tag">2026 視覺重製</span>' : '') +
-            '<p class="cap">' + meta + '</p>' +
-            '<h2 class="label"><a href="' + esc(href) + '">' + esc(w.title) + '</a></h2>' +
-            (w.summary ? '<p class="text-muted">' + esc(w.summary) + '</p>' : '') +
-          '</div>' +
-          '<a href="' + esc(href) + '" class="pill pill-grey pill-sm self-start">看作品<span class="sr-only">：' + esc(w.title) + '</span>' + arrow + '</a>' +
-        '</article>';
-      }
-
       function render(push) {
         [].forEach.call(document.querySelectorAll('.fchip'), function (b) {
           b.setAttribute('aria-pressed', String(state[b.dataset.key] === b.dataset.value));
         });
         var list = works.filter(function (w) {
-          return (!state.type || w.type === state.type) && (!state.industry || w.industry === state.industry);
+          return (!state.type || values(w, 'type').indexOf(state.type) >= 0) && (!state.industry || w.industry === state.industry);
         });
         grid.innerHTML = list.map(card).join('');
         grid.hidden = !list.length;
@@ -129,6 +117,7 @@
         if (push) {
           // Keep the filter in the URL so a filtered view can be sent to a client.
           var q = new URLSearchParams();
+          if (params.get('from')) q.set('from', params.get('from'));
           Object.keys(state).forEach(function (k) { if (state[k]) q.set(k, state[k]); });
           var s = q.toString();
           history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));

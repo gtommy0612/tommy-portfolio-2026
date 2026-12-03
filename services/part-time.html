@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Tommy Chi｜資深產品設計</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png">
+  <meta name="description"
+    content="正在招 UI/UX 設計師？找到人之前，5 年經驗的資深產品設計師先用兼職把產品設計做起來。從免費健檢開始：3 個問題，附 1 張改善畫面。">
+
+  <!-- Google Fonts - Geist -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + E3 tokens and components (see DESIGN.md) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="../assets/css/e3.css">
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <style>html { scroll-padding-top: 88px; } details > summary::-webkit-details-marker { display: none; }</style>
+</head>
+
+<!--
+  Package B landing page: the one link sent to bosses posting low-paid UI/UX jobs.
+  Goal: in one minute they want the free check. Order: their situation -> what the free check is -> proof -> cost vs a hire -> FAQ -> apply (footer).
+  Header/footer come from layout.js SVC['zh-b']. Links out carry ?from=services-b so the reader comes back here.
+-->
+<body>
+  <site-header services="zh-b" base="../" home></site-header>
+
+  <!-- Icon sprite for the free-check panel (.ic, see DESIGN.md) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M12 8S11 3.5 8 3.5a2.25 2.25 0 0 0 0 4.5M12 8s1-4.5 4-4.5a2.25 2.25 0 0 1 0 4.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5z"/><path d="M14 3v5.5h5.5M8.5 13h7M8.5 17h5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19h8a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7h8"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="M3 6.5l2 2 3.5-3.5M3 16.5l2 2 3.5-3.5M12 7h9M12 17h9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 18.5a9.5 9.5 0 1 1 17 0"/><path d="M12 14l4.5-4.5"/><circle cx="12" cy="14" r="1.2"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.3c-.5-.9-1.4-1.3-2.5-1.3-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1.1 0-2-.4-2.5-1.3M12 6.5V8M12 16v1.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.4l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol>
+    <symbol id="i-renew" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 3.5V8h4.5M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20.5V16h-4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <main id="home">
+    <!-- Hero -->
+    <div class="-mt-16 pt-16 px-6 bg-surface flex items-center justify-center" style="min-height: clamp(560px, 84svh, 820px)">
+      <section aria-labelledby="intro-h" class="max-w-[1200px] flex flex-col items-center text-center gap-6 pt-12 pb-16">
+        <p class="cap">給正在招 UI/UX 設計師的公司</p>
+        <h1 id="intro-h" class="font-semibold leading-[1.12] tracking-[-0.03em] max-w-[15ch]" style="font-size: clamp(36px, 6vw, 72px); text-wrap: balance">
+          <span class="inline-block">找到人之前</span><span class="inline-block">產品設計先動起來</span>
+        </h1>
+        <p class="text-lead text-muted max-w-[34em]" style="text-wrap: balance">我是 Tommy，5 年經驗的資深產品設計師。先免費看一次你的產品：挑出 3 個問題，附 1 張改善畫面。看完再決定要不要合作。</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="mailto:gtommy0612@gmail.com?subject=%E7%94%B3%E8%AB%8B%E5%85%8D%E8%B2%BB%E5%81%A5%E6%AA%A2&body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E7%94%A2%E5%93%81%E6%88%96%E5%AE%98%E7%B6%B2%E7%B6%B2%E5%9D%80%EF%BC%9A%0A%E6%9C%80%E6%83%B3%E5%85%88%E6%94%B9%E5%96%84%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%88%E5%8F%AF%E7%95%99%E7%A9%BA%EF%BC%89%EF%BC%9A%0A" class="pill pill-ink">申請免費健檢</a>
+          <a href="https://calendar.app.google/aiQuTahNJ9bZhg839" target="_blank" rel="noopener noreferrer" class="pill pill-white">預約 30 分鐘諮詢
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <ul class="flex flex-wrap justify-center gap-2 pt-6" aria-label="資歷">
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 年企業級 UX 經驗</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>WCAG 2.2 AA 無障礙</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>會寫 HTML/CSS/JS</li>
+          <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PMP® 專案管理認證</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="max-w-[1200px] mx-auto px-6">
+      <!-- Their situation -->
+      <section id="situation" aria-labelledby="situation-h" class="pt-section-lg">
+        <h2 id="situation-h" class="two-tone max-w-[24ch]">職缺還掛著，<span>產品不能等。</span></h2>
+        <ol class="mt-12 grid gap-x-6 gap-y-10" style="grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr))">
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">01</span>
+            <h3 class="text-label mt-3">招人要 1–3 個月</h3>
+            <p class="text-muted">職缺掛著的這段時間，新功能和改版還是要上線。</p>
+          </li>
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">02</span>
+            <h3 class="text-label mt-3">找對人要時間，找錯人更傷</h3>
+            <p class="text-muted">1–3 年經驗需要有人定方向；試用期若不合適，招募又要重來。</p>
+          </li>
+          <li class="flex flex-col gap-2 border-t border-hair pt-6">
+            <span class="text-quiet font-semibold text-[40px] leading-none tracking-[-0.04em] tabular-nums" aria-hidden="true">03</span>
+            <h3 class="text-label mt-3">設計沒人顧，越改越亂</h3>
+            <p class="text-muted">頁面一頁頁加上去，流程和樣式越來越不一致，使用者和工程師都卡住。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Free check -->
+      <section id="check" aria-labelledby="check-h" class="pt-40">
+        <h2 id="check-h" class="two-tone max-w-[24ch]">免費健檢。<span>先看我怎麼做，再決定。</span></h2>
+        <!-- Summary panel: the three facts a boss decides on (cost, what they get, slots) with the apply button; details on the right. -->
+        <div class="mt-12 bg-surface rounded-tile p-2 grid gap-2" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr))">
+          <div class="bg-page rounded-sheet p-6 sm:p-8 flex flex-col gap-8">
+            <dl class="flex flex-col">
+              <div class="flex items-center gap-4 pb-5 border-b border-hair">
+                <span class="ic-dot"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg></span>
+                <div><dt class="cap">費用</dt><dd class="text-h3"><span class="inline-block">NT$0，</span><span class="inline-block">沒有附帶條件</span></dd></div>
+              </div>
+              <div class="flex items-center gap-4 py-5 border-b border-hair">
+                <span class="ic-dot"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+                <div><dt class="cap">內容</dt><dd class="text-h3"><span class="inline-block">3 個問題 ＋</span> <span class="inline-block">1 張改善畫面</span></dd></div>
+              </div>
+              <div class="flex items-center gap-4 pt-5">
+                <span class="ic-dot"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span>
+                <div><dt class="cap">名額</dt><dd class="text-h3"><span class="inline-block">每月限 3 家，</span><span class="inline-block">額滿排下月</span></dd></div>
+              </div>
+            </dl>
+            <a href="mailto:gtommy0612@gmail.com?subject=%E7%94%B3%E8%AB%8B%E5%85%8D%E8%B2%BB%E5%81%A5%E6%AA%A2&body=%E5%85%AC%E5%8F%B8%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E7%94%A2%E5%93%81%E6%88%96%E5%AE%98%E7%B6%B2%E7%B6%B2%E5%9D%80%EF%BC%9A%0A%E6%9C%80%E6%83%B3%E5%85%88%E6%94%B9%E5%96%84%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%88%E5%8F%AF%E7%95%99%E7%A9%BA%EF%BC%89%EF%BC%9A%0A" class="pill pill-ink justify-center mt-auto">申請免費健檢</a>
+          </div>
+          <div class="p-6 sm:p-8 flex flex-col gap-8">
+            <div>
+              <h3 class="text-label">你會拿到</h3>
+              <ul class="mt-4 flex flex-col gap-4">
+                <li class="flex gap-3"><svg class="ic mt-0.5" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="font-semibold">3 個具體問題</strong>，直接標在產品截圖上，說明為什麼讓使用者卡住。</span></li>
+                <li class="flex gap-3"><svg class="ic mt-0.5" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="font-semibold">1 張改善畫面</strong>，挑最值得先改的問題，畫出改完的樣子。</span></li>
+                <li class="flex gap-3"><svg class="ic mt-0.5" aria-hidden="true"><use href="#i-check"/></svg><span><strong class="font-semibold">先改哪個的建議</strong>，依影響和工程成本排序，團隊拿去就能排進下一輪。</span></li>
+              </ul>
+            </div>
+            <div class="border-t border-surface-3 pt-8">
+              <h3 class="text-label">我怎麼看</h3>
+              <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-muted">
+                <li class="flex gap-2 items-start"><svg class="ic ic-sm mt-1" aria-hidden="true"><use href="#i-route"/></svg>走一遍主要任務，例如註冊、下單</li>
+                <li class="flex gap-2 items-start"><svg class="ic ic-sm mt-1" aria-hidden="true"><use href="#i-checks"/></svg>對照 Nielsen 10 大易用性原則</li>
+                <li class="flex gap-2 items-start"><svg class="ic ic-sm mt-1" aria-hidden="true"><use href="#i-phone"/></svg>手機版與無障礙（WCAG 2.2 AA）</li>
+                <li class="flex gap-2 items-start"><svg class="ic ic-sm mt-1" aria-hidden="true"><use href="#i-gauge"/></svg>Lighthouse 速度與 SEO 分數</li>
+              </ul>
+              <p class="cap mt-6">這是專家檢視，不是使用者數據。健檢只私下寄給你。</p>
+            </div>
+          </div>
+        </div>
+        <!--
+          健檢範例（B1，12/05–12/10）：做好後放這裡，在申請按鈕之前讓老闆先看到成品。
+          用虛構產品、標「concept」，來源記到 assets/home/SOURCES.md。
+          <figure class="shot is-free mt-4">
+            <img src="../assets/work/health-check-concept/sample.png" alt="免費健檢範例：虛構產品的 3 個問題標註與 1 張改善畫面" loading="lazy">
+          </figure>
+          <p class="cap mt-3">範例（concept）：虛構產品，實際健檢依你的產品製作，只私下寄給你。</p>
+        -->
+      </section>
+
+      <!-- Proof: equal work cards (DESIGN.md "Work card"). Titles and the proof number show the thinking; every card leads with a large real screen for the visuals. -->
+      <section id="work" aria-labelledby="work-h" class="pt-40">
+        <h2 id="work-h" class="two-tone max-w-[24ch]">做過的事。<span>先看怎麼想，再看做出來的樣子。</span></h2>
+        <!-- Cards come from assets/js/works-zh.js via work-cards.js (same card on every services page). -->
+        <div class="work-grid mt-12" data-works="us-state-gov-public-records-redesign,us-state-gov-ai-bid-prototype,ace-dental,cuhk-innoport,bford-school" data-base="../" data-from="services-b">
+          <!-- B+C concept（外銷製造商官網，12/12–12/25）做好後：加進 works-zh.js（concept: true），再把 slug 放進上面的 data-works。 -->
+          <div class="tile work-more">
+            <p class="text-label">還有更多作品</p>
+            <p class="text-muted">官網、系統改版與原型，依類型和產業篩選。</p>
+            <a href="work/works.html?from=services-b" class="pill pill-white pill-sm self-start">查看全部作品<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <noscript><ul class="mt-6 flex flex-col gap-3"><li><a class="flink" href="../services/work/ace-dental.html?from=services-b">才緻牙科中心官網</a></li><li><a class="flink" href="../services/work/cuhk-innoport.html?from=services-b">香港中文大學 InnoPort 官網</a></li><li><a class="flink" href="../services/work/bford-school.html?from=services-b">福德學校官網</a></li><li><a class="flink" href="work/us-state-gov-ai-bid-prototype.html?from=services-b">48 小時可點擊原型</a></li><li><a class="flink" href="work/us-state-gov-public-records-redesign.html?from=services-b">州政府紀錄查詢網站改版</a></li></ul></noscript>
+      </section>
+
+      <!-- Cost vs a hire: savings bar (ink = what you pay, accent hatch = what you save), three icon cards, then the path in one row -->
+      <section id="pricing" aria-labelledby="pricing-h" class="pt-40">
+        <h2 id="pricing-h" class="two-tone max-w-[24ch]">比請一個正職，<span>更省。</span></h2>
+
+        <div class="mt-12 bg-surface rounded-tile p-6 sm:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <h3 class="text-label flex items-center gap-3">每月成本不到正職的一半</h3>
+          </div>
+          <dl class="mt-8 flex flex-col gap-6" data-draw>
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <dt class="text-muted">正職（以月薪 5 萬為例）</dt>
+                <dd class="text-muted tabular-nums">約 NT$60,000<span> · 含勞健保、勞退、年終</span></dd>
+              </div>
+              <div class="save-bar" aria-hidden="true"></div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                <dt class="font-semibold">兼職包月</dt>
+                <dd class="font-semibold tabular-nums">NT$26,000 起</dd>
+              </div>
+              <div class="save-bar" aria-hidden="true"><span class="save-pay" style="width: 43.3%"></span><span class="save-cut"></span></div>
+            </div>
+          </dl>
+          <p class="mt-4 flex flex-wrap gap-x-6 gap-y-2 cap" aria-hidden="true">
+            <span class="inline-flex items-center gap-2"><span class="save-key save-pay"></span>你付的</span>
+            <span class="inline-flex items-center gap-2"><span class="save-key save-cut"></span>你省下的</span>
+          </p>
+        </div>
+
+        <ul class="mt-4 grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr))">
+          <li class="bg-surface rounded-tile p-6 lg:p-8 flex flex-col gap-4">
+            <span class="ic-dot bg-page"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <span class="flex flex-col gap-1">
+              <span class="cap">開始</span>
+              <span class="text-label">確認後下週</span>
+              <span class="text-muted">正職：招募 1–3 個月</span>
+            </span>
+          </li>
+          <li class="bg-surface rounded-tile p-6 lg:p-8 flex flex-col gap-4">
+            <span class="ic-dot bg-page"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
+            <span class="flex flex-col gap-1">
+              <span class="cap">經驗</span>
+              <span class="text-label"><span class="proof">5 年</span>資深產品設計</span>
+              <span class="text-muted">正職：多半 1–3 年</span>
+            </span>
+          </li>
+          <li class="bg-surface rounded-tile p-6 lg:p-8 flex flex-col gap-4">
+            <span class="ic-dot bg-page"><svg class="ic" aria-hidden="true"><use href="#i-renew"/></svg></span>
+            <span class="flex flex-col gap-1">
+              <span class="cap">彈性</span>
+              <span class="text-label">先試做 2 週，按月／專案續約</span>
+              <span class="text-muted">正職：長期聘僱</span>
+            </span>
+          </li>
+        </ul>
+
+        <ol class="mt-section-sm flex flex-wrap items-center gap-x-3 gap-y-2 text-label" aria-label="合作步驟">
+          <li>免費健檢 <span class="tabular-nums">NT$0</span></li>
+          <li aria-hidden="true" class="text-quiet font-normal">→</li>
+          <li>試做 2 週 <span class="tabular-nums">NT$9,000</span></li>
+          <li aria-hidden="true" class="text-quiet font-normal">→</li>
+          <li>包月 <span class="tabular-nums">NT$26,000 起</span><span class="text-muted font-normal">，或專案依總工時報價</span></li>
+        </ol>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" aria-labelledby="faq-h" class="pt-40">
+        <h2 id="faq-h" class="two-tone">常見問題</h2>
+        <div class="mt-12 border-b border-hair">
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              我們還是想找正職，這樣會衝突嗎？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">不會。我在你找到人之前先把設計做起來；人到職後，把設計規範和檔案交接給他，或改成每月少量時數帶他上手。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              可以先試做再決定嗎？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">可以。付費試做 2 週 NT$9,000，解決健檢裡的 1 個問題，交付可點擊原型或設計稿。滿意再談包月或專案。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              預算不同，可以調整嗎？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">可以。時數和範圍都能依預算調整；需求跟上面的方案不同時另外報價，以每小時 NT$450 起計。</p>
+          </details>
+          <details class="group border-t border-hair">
+            <summary class="flex justify-between items-center gap-6 py-6 cursor-pointer list-none text-label">
+              怎麼合作？
+              <span class="text-muted text-[24px] font-normal leading-none transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-6 text-muted max-w-[68ch]">遠端合作，以非同步更新為主，每週 1 次線上會議。我自己會寫 HTML/CSS/JS，交付的規格會對應你們前端實際的架構，工程師拿到就能做。</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <site-footer services="zh-b" base="../"></site-footer>
+
+  <script src="../assets/js/works-zh.js"></script>
+  <script src="../assets/js/work-cards.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+
+</html>

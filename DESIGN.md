@@ -12,7 +12,7 @@ This file is the source of truth for how every page looks.
 ## Rules
 
 1. **Real work is the only imagery.** No stock, no illustrations, and no logos, testimonials or awards that aren't on the resume. Every image is a case-study screen or a crop of one. Crops are listed in `assets/home/SOURCES.md`.
-2. **One accent, one meaning.** `accent` marks results (proof numbers) and the focus ring. Never use it for a background or decoration.
+2. **One accent, one meaning.** `accent` marks results (proof numbers, and the savings hatch on the services cost bar) and the focus ring. Never use it for a background or decoration.
 3. **Two tones, not two weights.** Section headings pair an `ink` statement with a `quiet` follow-up at the same weight: `<h2 class="two-tone">About. <span>Five years, three domains.</span></h2>`.
 4. **No small print.** Body text is 16px and the floor is 14px. Muted text keeps 4.5:1 contrast or better on every surface.
 5. **Tokens only.** No raw hex in HTML. If a value is missing, add a token to the config and to this file.
@@ -31,7 +31,7 @@ This file is the source of truth for how every page looks.
 | `surface-2` | #EDEDF0 | Grey pill, menu button. Use `ink` text on it, not `muted` (4.3:1 fails) |
 | `surface-3` | #E2E2E6 | Hover on `surface-2` |
 | `hair` | #E5E5EA | Hairline rules (experience rows, menu links) |
-| `accent` | #1F4FD8 | Proof numbers, focus ring |
+| `accent` | #1F4FD8 | Proof numbers, savings hatch, focus ring |
 
 **Deprecated aliases.** Older pages still use these. Don't add new uses.
 
@@ -119,7 +119,7 @@ Headlines use `text-wrap: balance`.
 - **Tile**
   - `.tile` is a `surface` block with 28px radius.
   - Screens inside use `mix-blend-multiply`, so their white blends into the grey.
-  - Linked tiles lift by 6px on hover (`.lift`).
+  - Linked tiles lift by 6px on hover (`.lift`), whether the tile is the link itself or sits directly inside a card link.
 - **Proof line**
   - A `muted` sentence with the number in `.proof` (accent, 600).
 - **Experience row**
@@ -128,6 +128,10 @@ Headlines use `text-wrap: balance`.
 - **Tags**
   - Each tag is a `surface` pill with 8px / 16px padding.
   - `.cred` is a credential tag for static facts next to pills (e.g. the services hero): transparent, a 1px ink/14% inset ring instead of a fill, 14px weight 400 `ink`, 6px / 14px padding, and a 14px `muted` check icon. Outline + lighter weight + smaller height keep it from reading as a button.
+- **Icons**
+  - `.ic` is a 24px line icon (18px with `.ic-sm`): inline SVG `<use href="#i-…">` from a sprite at the top of the page, 1.8 stroke in `currentColor`, `aria-hidden`. Icons are `ink`, or `muted` next to `muted` text. Never `accent`.
+  - `.ic-dot` puts one icon in a 48px `surface` circle, for the lead icon of a key fact row.
+  - Use icons to mark what a reader scans for (price, deliverables, limits), not as decoration on every line.
 - **Footer link**
   - `.flink` is `text-label` 500 with an arrow that nudges up and right on hover, and an underline on hover.
 - **Case study parts**
@@ -144,6 +148,16 @@ Headlines use `text-wrap: balance`.
   - `.to-top` is the back-to-top button: a 48px `ink` circle fixed bottom-right (24px in, 16px on phones). Add `<button class="to-top" data-to-top aria-label="Back to top">` before `site.js` on long pages; it appears after one screen of scroll.
   - Image zoom: on case-study pages every `figure img` (plus any `img[data-zoom]`) opens full screen in a `<dialog class="zoom">` on an 82% black veil; click outside, the close button or Esc returns to the page. Mark `data-no-zoom` on images under an overlay, such as video posters. Linked images never zoom.
   - `.cs-next` ends the page: an "All work" grey pill and the next case study.
+- **Savings bar** (`.save-bar`, services B `#pricing`)
+  - A 16px `surface-3` track with a full radius. The hire's bar is the empty track; the offer's bar holds `.save-pay` (`ink`, width = price ÷ hire cost) and `.save-cut` (the rest: a 135° `accent` hatch, 2px lines every 7px, with a 1.5px `accent` inner edge), 2px apart.
+  - A `cap` legend under it uses 14px `.save-key` swatches: 你付的 / 省下的 with the percentage in `.proof`. Bars and legend are `aria-hidden`; the amounts sit in a `<dl>` above each bar.
+- **Work card** (`.work-card`, every services page that lists work: overview `#work`, B page `#work`, work wall)
+  - One card, built only by `assets/js/work-cards.js` from `assets/js/works-zh.js`. Pages don't hand-write cards: a static page puts `<div class="work-grid" data-works="slug,…" data-base="../" data-from="services-zh|services-b">` and the script inserts the cards at its start (a trailing tile stays last). Every link gets `?from=`.
+  - Order, top to bottom: 4:3 `.tile.work-media` (with `.lift`) → `cap` 產業 · 年份 → `text-label` `.work-title` written 客戶｜專案價值 (the renderer joins `client` and `title` with a full-width ｜) → `.work-tags` → one `muted` summary line → grey `pill-sm` 看作品 (看作品（英文） when the page is English).
+  - Media: a screen in `.work-screen` (centred, 12px radius, `hair` edge, white), or a white-ground composite full-bleed with `mix-blend-multiply` (`media.full`). Website cards add `.has-phone` and a `.work-phone` (25% wide, 9:19.5, top-cropped) over the bottom-right of the desktop screen.
+  - Tags are the work's 類型, 1–2 `.work-tag` from the fixed list `WORK_TAGS`: 官網, 系統改版, 產品原型, 無障礙 (main type first). A tag must tell works apart: something every work has (RWD) is never a tag; the `.work-phone` shot shows it instead. A concept piece opens with a `.work-tag.is-status` "2026 視覺重製" (outlined, no fill) so status never reads as a type. A new tag goes in `WORK_TAGS` and here. Inside a card, tags are static labels (6px corners, 2px 8px padding, 14px regular) so they never look like the round grey 看作品 pill, which stays the only action on the card.
+  - Every card has the same parts, product work included: no extra block such as a problem / change / result list (that lives on the case page). The summary says what was done and the role; a result number in it goes in `.proof` (the Proof line pattern).
+  - `.work-grid` is auto-fit (min 320px; 3 / 2 / 1 columns at 1440 / 768 / 375), 64px row gap. The B page ends it with a `.tile.work-more` linking to the wall. The wall keeps its fixed-column grid.
 - **Focus**
   - Every link and button shows a 2px `accent` outline, offset 4px, with 10px radius.
 
@@ -157,6 +171,9 @@ Headlines use `text-wrap: balance`.
   - It lasts 600–1200ms depending on distance.
   - It lands the section's h2 104px from the top and moves focus to it.
   - Wheel or touch input cancels it.
+- Charts draw in once (`[data-draw]`, `site.js`) when 40% is on screen.
+  - Savings bars: both tracks sweep in left to right over 1000ms (the second 120ms later), the `ink` pay segment grows from 450ms, the `accent` hatch fills the rest from 1000ms, all on `ease-out-expo`.
+  - Without JS the bars show drawn.
 - `prefers-reduced-motion` turns off every animation and makes anchors jump instantly.
 
 ## Applying this to a page
@@ -168,11 +185,13 @@ Headlines use `text-wrap: balance`.
 
 **Services site.** `services/` is a separate site for freelance clients, not part of the portfolio. `layout.js` has a services variant of the header and footer: `<site-header services="zh" base="../" home>` and `<site-footer services="zh" base="../">`. It uses the same `.bar`, `.nav`, `.sheet`, `.pill` and `.site-foot` styles, with services links (方案, 合作流程, 案例, 常見問題), and a 預約諮詢 pill. The services site is Chinese only (`services/index.html`; `services="zh"` picks the Chinese copy). Case studies linked from a services page add `?from=services-zh`. With that, the case study shows the services header and footer, "All work" goes back to the services `#work`, and the next-case link keeps `?from`, so the reader never lands on the portfolio.
 
-**Work wall (`services/work/works.html`).** A filterable list of every project, linked from the services `#work` section ("查看全部作品"). Cards are built from `assets/js/works-zh.js`; to add a project, add an entry there.
+**Package B page (`services/part-time.html`).** The one link sent to bosses hiring a UI/UX designer. It uses `services="zh-b"`: nav links stay on that page (免費健檢, 案例, 費用, 常見問題), the bar CTA jumps to the footer, and the footer's ink pill is a prefilled 申請免費健檢 email, with a 全部方案 link as the only way to the overview. Links out add `?from=services-b`; that wins over a page's own `services="zh"`, so case studies and `services/work/` pages show the B header, their "All work" / 全部作品 goes back to the B page's `#work`, and next links keep `?from`. Sections: hero, situation (numbered hairline list, like 合作流程), free check (a summary panel: a `surface` tile holding a white `rounded-sheet` card with three icon rows, 費用 / 內容 / 名額 at `text-h3`, and the 申請免費健檢 ink pill, next to the details, 你會拿到 with bold lead-ins and 我怎麼看 as a two-column icon list; the concept sample image slot is commented out until it exists), proof (`#work`: five Work cards, two product cases then three websites, plus a 查看全部作品 tile), cost against a hire, and the FAQ. The cost section is a `surface` tile with a 每月成本 savings bar (see Savings bar), then three `surface` icon cards (開始 / 經驗 / 彈性: `.ic-dot` on `page`, `cap` label, `label` answer for the part-time side, `muted` 正職：… line, no strike-through), then the path as one `label` row (免費健檢 → 試做 → 包月 起, quiet arrows) and a `muted` note. Prices show the 60-hour 包月 as the default (NT$26,000 起) without naming hours; 專案 is quoted on total hours.
+
+**Work wall (`services/work/works.html`).** A filterable list of every project, linked from the services `#work` section ("查看全部作品"). Cards are built from `assets/js/works-zh.js`; to add a project, add an entry there (and its slug to a page's `data-works` to show it on the overview or B page).
 - **Filters** (`.filters`, `.filter-row`, `.fchip`): one row per group (類型, 產業), each a `role="group"` with a `.cap` label and 40px `.fchip` toggle buttons on `surface-2` (`ink` text). The pressed chip (`aria-pressed="true"`) turns `ink` with white text. One choice per group; groups combine (AND). Options come from the data. The choice is kept in the URL (`?type=…&industry=…`) so a filtered view can be shared. A `.cap` count ("共 N 件", `aria-live`) sits above the grid, and an empty-state tile with a 清除篩選 pill shows when nothing matches.
 - **Grid**: fixed columns, not auto-fit, so a card keeps its size whatever the filter leaves: 3 per row from 1024px, 2 from 640px, 1 below.
 - **Grid**: fixed columns, not auto-fit, so a card keeps its size whatever the filter leaves: 3 per row from 1024px, 2 from 640px, 1 below.
-- **Cards** (`.work-card`): the Selected work tile at 4:3 with `.lift`, a `.cap` meta line (類型 · 產業 · 年份), a `label` title link, a `muted` one-liner and a 看作品 grey pill. Concept or redesign pieces add a `.work-tag` ("2026 視覺重製", a 14px `surface` tag with the standard 8px / 16px padding).
+- **Cards**: the shared Work card (see Components), rendered with `WorkCards.card` and `<h2>` titles. The 類型 filter matches any of a work's tags, in `WORK_TAGS` order; ?from= stays in the URL while filtering, so a wall opened from the B page keeps its cards in B.
 - **Lite project page** (`services/work/_template.html`): for simple websites that don't need a full case study. `cs-hero` (cap, title, one-line lead, `cs-facts` of role / scope / site), a `cs-cover` figure, a three-sentence 背景 in `.prose`, 畫面 `.shots` (desktop `is-free is-raw`, phone `is-free is-inset`), a 造訪網站 ink pill with a note that the live site may have changed, and `cs-next` back to the wall. Images go in `assets/work/<slug>/`.
 
-**Status.** `index.html` and both case studies are fully on E3. `services/` is fully on E3: shared services header and footer, a `surface` hero, `two-tone` section headings, package cards (`surface`, `rounded-tile`, price rows split by `surface-3` rules, proof numbers in `.proof`) and the homepage's work tiles. `about.html` uses the E3 tokens and font but keeps its older layout and outlined nav.
+**Status.** `index.html` and both case studies are fully on E3. `services/` is fully on E3: shared services header and footer, a `surface` hero, `two-tone` section headings, package cards (`surface`, `rounded-tile`, price rows split by `surface-3` rules, proof numbers in `.proof`) and the shared Work card (`work-cards.js`). `about.html` uses the E3 tokens and font but keeps its older layout and outlined nav.
