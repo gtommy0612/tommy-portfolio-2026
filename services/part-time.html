@@ -52,7 +52,7 @@
 
   <main id="home">
     <!-- Hero -->
-    <div class="-mt-16 pt-16 px-6 bg-surface flex items-center justify-center" style="min-height: clamp(560px, 84svh, 820px)">
+    <div class="relative -mt-16 pt-16 px-6 bg-surface flex items-center justify-center" style="min-height: clamp(560px, 84svh, 820px)">
       <section aria-labelledby="intro-h" class="max-w-[1200px] flex flex-col items-center text-center gap-6 pt-12 pb-16">
         <p class="cap">給正在招 UI/UX 設計師的公司</p>
         <h1 id="intro-h" class="font-semibold leading-[1.12] tracking-[-0.03em] max-w-[15ch]" style="font-size: clamp(36px, 6vw, 72px); text-wrap: balance">
@@ -72,6 +72,8 @@
           <li class="cred"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>PMP® 專案管理認證</li>
         </ul>
       </section>
+      <!-- Scroll cue: sits in the white band under the hero, glides to the first section (site.js). Hidden below 768px, where the hero fills the screen. -->
+      <a href="#situation" class="scroll-cue" aria-label="往下看：職缺還掛著，產品不能等"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
 
     <div class="max-w-[1200px] mx-auto px-6">
