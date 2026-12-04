@@ -136,14 +136,17 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 .cs-facts dt { margin: 0 0 8px; }
 .cs-facts dd { margin: 0; }
 .cs-facts ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.cs-cover { margin-top: 48px; aspect-ratio: 16 / 9; }
-.cs-cover img, .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Full-bleed cover band. The cover PNG has wide empty margins, so on phones the image is scaled past the band and its margins are cropped. */
+/* The cover follows its image's own ratio, so nothing is ever cropped. */
+.cs-cover { margin-top: 48px; }
+.cs-cover img { display: block; width: 100%; height: auto; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Full-bleed cover band for a cover PNG with transparent margins. On phones the image grows by --band-zoom (set per page, default 1)
+   so only its empty margins go past the screen edge; pick the zoom from the image's content box so no device frame is ever cut. */
 .cs-band { background: var(--surface-3); min-height: clamp(320px, 52vw, 720px); display: flex; align-items: center; justify-content: center; padding: 48px 24px; overflow: hidden; }
 .cs-band img { display: block; width: 100%; max-width: 1100px; height: auto; }
 @media (max-width: 720px) {
   .cs-band { min-height: 0; padding: 16px 0; }
-  .cs-band img { flex: none; width: 150%; max-width: none; }
+  .cs-band img { flex: none; width: calc(100% * var(--band-zoom, 1)); max-width: none; }
 }
 
 .cs-section { padding-top: 144px; }
@@ -193,6 +196,9 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 .shot.is-free { aspect-ratio: auto; }
 .shot.is-free img { height: auto; }
 .shot.is-raw img { mix-blend-mode: normal; }
+/* .is-fit: keep the tile's ratio (e.g. a 3-up row) but show the whole screen, centred 16px in, never cropped. */
+.shot.is-fit { display: flex; align-items: center; justify-content: center; padding: 16px; }
+.shot.is-fit img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; box-shadow: 0 0 0 1px var(--hair); }
 .shot video { display: block; width: 100%; height: auto; }
 .shot-play { position: absolute; right: 16px; bottom: 16px; z-index: 2; min-height: 44px; color: var(--ink); box-shadow: 0 0 0 1px var(--hair); }
 .shot-play:focus-visible { border-radius: 999px; }
@@ -275,10 +281,20 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
    assets/js/work-cards.js from assets/js/works-zh.js. Order: media, 產業 · 年份, 客戶｜title, type tags, one summary line, pill. */
 .work-grid { display: grid; gap: 64px 24px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
 .work-card { display: flex; flex-direction: column; gap: 16px; }
-.work-media { aspect-ratio: 4 / 3; }
-.work-screen { position: absolute; left: 7%; top: 50%; width: 86%; height: auto; transform: translateY(-50%); border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--hair); }
-.work-media.has-phone .work-screen { left: 6%; width: 76%; }
-.work-phone { position: absolute; right: 6%; bottom: 8%; width: 25%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 12px; background: var(--page); box-shadow: 0 0 0 1px var(--hair), 0 16px 32px -12px rgba(29, 29, 31, .28); }
+/* Media: CSS device frames (laptop + phone, straight on) over one shared blurred scene photo.
+   ::before = the scene (blurred, desaturated), ::after = a surface veil so the screens stay the only colour. Sizes in cqw scale with the card. */
+.work-media { aspect-ratio: 4 / 3; container-type: inline-size; }
+.work-media::before { content: ""; position: absolute; inset: -48px; background: var(--surface) url("../work/_scene/scene.webp") center / cover no-repeat; filter: blur(24px) saturate(.6); }
+.work-media::after { content: ""; position: absolute; inset: 0; background: rgb(244 244 244 / .35); }
+.work-media .lift { z-index: 1; }
+.work-device { position: absolute; left: 11%; top: 50%; width: 78%; transform: translateY(-56%); }
+.work-media.has-phone .work-device { left: 6%; top: 15%; transform: none; }
+/* Screen and phone follow their image's own ratio (shots are prepared at 16:10 and 9:19.5), so the frame never crops a screenshot. */
+.work-device-screen { display: block; overflow: hidden; border: 1.2cqw solid var(--ink); border-bottom-width: 1.6cqw; border-radius: 2.4cqw 2.4cqw .6cqw .6cqw; background: var(--page); }
+.work-device-screen img { display: block; width: 100%; height: auto; }
+/* Laptop base: a little wider than the lid, with a notch and a soft contact shadow. */
+.work-device::after { content: ""; display: block; height: 1.8cqw; margin: 0 -6%; border-radius: .4cqw .4cqw 2cqw 2cqw; background: linear-gradient(180deg, var(--surface-3), var(--surface-2)); box-shadow: inset 0 -1px 0 var(--hair), 0 2cqw 3cqw -1.6cqw rgba(29, 29, 31, .45); }
+.work-phone { position: absolute; z-index: 1; right: 6%; bottom: 7%; width: 22%; height: auto; border: .9cqw solid var(--ink); border-radius: 3.6cqw; background: var(--page); box-shadow: 0 16px 32px -12px rgba(29, 29, 31, .4); }
 .work-head { display: flex; flex-direction: column; gap: 4px; }
 .work-title { margin: 0; }
 .work-title a { text-decoration: none; }

@@ -17,7 +17,10 @@
 //   title     專案價值：做了什麼／解決什麼，不寫客戶名（卡片會自動加在前面）
 //   tags      類型，只能用 WORK_TAGS 裡的詞，1–2 個，主要類型放第一個
 //   summary   一句話：做了什麼＋擔任的角色（只寫履歷可證實的內容）。成果數字可用 <strong class="proof">，其他不放標記
-//   media     { screen, phone } 截圖放在灰底上（官網加手機圖）；或 { full } 白底合成圖整張鋪滿
+//   media     { screen, phone? } 卡片會自動套上筆電＋手機外框（見 DESIGN.md Work card）。
+//             screen = 16:10 桌機截圖（至少 1440 寬，只放 after 畫面）；phone = 9:19.5 手機截圖，沒有就省略（只顯示筆電）
+//             外框照圖片比例顯示、不裁切，所以圖要先裁成剛好的比例：navbar 完整，邊緣不能有半個元素或多一條線
+//             外框照圖片比例顯示、不裁切，所以圖要先裁成剛好的比例：navbar 完整，邊緣不能有半個元素或多一條線
 //   href      內頁
 //   lang      'en' = 內頁是英文，按鈕會寫「看作品（英文）」
 //   concept   true = 概念／重製作品，卡片加「2026 視覺重製」tag，必須用虛構公司名
@@ -38,8 +41,8 @@ window.WORKS_ZH = [
     year: '2024',
     title: '服務、門診時間與分店，一眼找到',
     tags: ['官網'],
-    summary: '兩家分店的中文官網，手機上隨時用 WhatsApp 預約。與 Flowtura 合作，負責 UI/UX 設計。',
-    media: { screen: 'assets/work/ace-dental/cover.jpg', phone: 'assets/work/ace-dental/mobile.jpg' },
+    summary: '兩家分店的中文官網，手機上隨時用 WhatsApp 預約。負責 UI/UX 設計。',
+    media: { screen: 'assets/work/ace-dental/card.jpg', phone: 'assets/work/ace-dental/card-phone.jpg' },
     href: 'services/work/ace-dental.html'
   },
   {
@@ -61,7 +64,7 @@ window.WORKS_ZH = [
     title: '通告、入學資訊與 eClass，一進首頁就有',
     tags: ['官網'],
     summary: '天主教小學的中文官網，家長看通告、學生登入 eClass 放在同一屏。負責 UI/UX 設計。',
-    media: { screen: 'assets/work/bford-school/cover.jpg', phone: 'assets/work/bford-school/mobile.jpg' },
+    media: { screen: 'assets/work/bford-school/cover.jpg', phone: 'assets/work/bford-school/card-phone.jpg' },
     href: 'services/work/bford-school.html'
   },
   {
@@ -72,7 +75,7 @@ window.WORKS_ZH = [
     title: '48 小時把機關文件做成可點擊原型',
     tags: ['產品原型'],
     summary: '交一份四種角色都能點的 HTML 原型，拿下 <strong class="proof">US$1.6M+</strong> 標案，<strong class="proof">11 週</strong>上線。擔任產品設計師暨 PM。',
-    media: { full: 'assets/us-state-gov-ai-bid-prototype/hero.png' },
+    media: { screen: 'assets/us-state-gov-ai-bid-prototype/card-desktop.jpg' },
     href: 'services/work/us-state-gov-ai-bid-prototype.html'
   },
   {
@@ -83,7 +86,7 @@ window.WORKS_ZH = [
     title: '付費查詢從 6 頁縮到 3 頁',
     tags: ['系統改版', '無障礙'],
     summary: '確認和付款併成一頁，整站通過 <strong class="proof">WCAG 2.2 AA</strong> 驗收。擔任產品設計師暨 PM。',
-    media: { screen: 'assets/us-state-gov-public-records-redesign/checkout-before-after.webp' },
+    media: { screen: 'assets/us-state-gov-public-records-redesign/card-desktop.jpg', phone: 'assets/us-state-gov-public-records-redesign/card-phone.jpg' },
     href: 'services/work/us-state-gov-public-records-redesign.html'
   }
 ];

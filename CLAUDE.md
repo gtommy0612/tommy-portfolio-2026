@@ -16,6 +16,7 @@ Tommy Chi's portfolio. Static HTML + Tailwind CDN, no build step. See README.md 
 ## Content
 - Only resume-backed claims (`assets/Resume_TommyChi.md`). Never invent testimonials, logos, awards or metrics.
 - Real work is the only imagery. Record the source of any new crop in `assets/home/SOURCES.md`.
+  - One exception: the services Work card may sit on one shared, blurred, licensed scene photo (`assets/work/_scene/scene.webp`). It is a backdrop only, never presented as work, and never used on the English homepage.
 - The homepage stays in English. Chinese copy lives only in `services/`.
 - Keep the shared URLs in README.md unchanged.
 

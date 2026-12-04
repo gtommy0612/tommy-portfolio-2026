@@ -13,10 +13,9 @@
     var h = o.h || 'h3';
     var href = esc(base + w.href + (o.from ? '?from=' + o.from : ''));
     var m = w.media || {};
-    var media = m.full
-      ? '<img src="' + esc(base + m.full) + '" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover mix-blend-multiply">'
-      : '<img src="' + esc(base + m.screen) + '" alt="" loading="lazy" class="work-screen">' +
-        (m.phone ? '<img src="' + esc(base + m.phone) + '" alt="" loading="lazy" class="work-phone">' : '');
+    // Laptop frame around the 16:10 desktop screen; a phone frame over its bottom-right when there is a phone shot.
+    var media = '<span class="work-device"><span class="work-device-screen"><img src="' + esc(base + m.screen) + '" alt="" loading="lazy"></span></span>' +
+      (m.phone ? '<img src="' + esc(base + m.phone) + '" alt="" loading="lazy" class="work-phone">' : '');
     var tags = (w.concept ? ['<li class="work-tag is-status">2026 視覺重製</li>'] : [])
       .concat((w.tags || []).map(function (t) { return '<li class="work-tag">' + esc(t) + '</li>'; }));
     // summary is trusted data from works-zh.js; it may hold <strong class="proof"> around a result number.
