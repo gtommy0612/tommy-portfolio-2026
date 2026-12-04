@@ -76,7 +76,7 @@
       var params = new URLSearchParams(location.search);
       // Opened from the B page (?from=services-b), cards keep the reader in B; otherwise they belong to the overview.
       var from = params.get('from') === 'services-b' ? 'services-b' : 'services-zh';
-      var card = function (w) { return window.WorkCards.card(w, { base: BASE, from: from, h: 'h2' }); };
+      var card = function (w) { return window.WorkCards.card(w, { base: BASE, from: from, h: 'h2', flat: ['ace-dental', 'cuhk-innoport', 'bford-school'] }); };
       // 類型 = a work's tags (several per work, fixed order from WORK_TAGS); 產業 = one value per work.
       var values = function (w, key) { return key === 'type' ? (w.tags || []) : (w[key] ? [w[key]] : []); };
 

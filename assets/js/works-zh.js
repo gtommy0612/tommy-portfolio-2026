@@ -75,7 +75,7 @@ window.WORKS_ZH = [
     title: '48 小時把機關文件做成可點擊原型',
     tags: ['產品原型'],
     summary: '交一份四種角色都能點的 HTML 原型，拿下 <strong class="proof">US$1.6M+</strong> 標案，<strong class="proof">11 週</strong>上線。擔任產品設計師暨 PM。',
-    media: { screen: 'assets/us-state-gov-ai-bid-prototype/card-desktop.jpg' },
+    media: { mockup: 'assets/us-state-gov-ai-bid-prototype/hero.png', wide: true, screen: 'assets/us-state-gov-ai-bid-prototype/card-desktop.jpg' },
     href: 'services/work/us-state-gov-ai-bid-prototype.html'
   },
   {
@@ -86,7 +86,7 @@ window.WORKS_ZH = [
     title: '付費查詢從 6 頁縮到 3 頁',
     tags: ['系統改版', '無障礙'],
     summary: '確認和付款併成一頁，整站通過 <strong class="proof">WCAG 2.2 AA</strong> 驗收。擔任產品設計師暨 PM。',
-    media: { screen: 'assets/us-state-gov-public-records-redesign/card-desktop.jpg', phone: 'assets/us-state-gov-public-records-redesign/card-phone.jpg' },
+    media: { mockup: 'assets/us-state-gov-public-records-redesign/card-mockup.webp', screen: 'assets/us-state-gov-public-records-redesign/card-desktop.jpg', phone: 'assets/us-state-gov-public-records-redesign/card-phone.jpg' },
     href: 'services/work/us-state-gov-public-records-redesign.html'
   }
 ];

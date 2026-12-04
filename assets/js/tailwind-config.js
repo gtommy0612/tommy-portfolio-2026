@@ -44,6 +44,7 @@ tailwind.config = {
         'hero': '32px',  // hero showcase
         'tile': '28px',  // tiles, cards
         'sheet': '24px', // sheets, large panels
+        'media': '16px', // work card media (screens full-bleed or framed)
         'shot': '14px',  // screenshots inside tiles
         'xs': '9999px',  // DEPRECATED alias -> rounded-full (pills)
         'sm': '9999px',  // DEPRECATED alias -> rounded-full

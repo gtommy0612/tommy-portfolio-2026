@@ -86,6 +86,15 @@
         ],
         "createdAt": "2026-12-03T06:58:43.056Z",
         "reason": "DESIGN.md sanctions quiet (#86868B) at 24px+; the only hit is the 40px aria-hidden step numerals, same pattern as services/index.html"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "services/part-time-cards-draft.html"
+        ],
+        "createdAt": "2026-12-04T16:10:36.357Z",
+        "reason": "DESIGN.md sanctions quiet (#86868B, 3.6:1) as the second tone of two-tone headings at 24px+; here it renders at 48px"
       }
     ]
   }

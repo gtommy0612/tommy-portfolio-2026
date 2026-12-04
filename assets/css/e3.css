@@ -14,6 +14,7 @@
   --accent: #1F4FD8;
   --page: #FFFFFF;
   --ease: cubic-bezier(.16, 1, .3, 1);
+  --r-media: 16px; /* rounded-media */
 }
 
 /* Base. `html body` outranks Tailwind preflight, which loads later. */
@@ -280,10 +281,13 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 /* Work card: the same card on every services page (work wall, overview #work, B page #work), built by
    assets/js/work-cards.js from assets/js/works-zh.js. Order: media, 產業 · 年份, 客戶｜title, type tags, one summary line, pill. */
 .work-grid { display: grid; gap: 64px 24px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+/* Two per row from 640px, one below (B page #work: bigger screens, 5 cards + the 查看全部作品 tile fill three rows). */
+.work-grid.is-2up { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .work-grid.is-2up { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .work-card { display: flex; flex-direction: column; gap: 16px; }
 /* Media: CSS device frames (laptop + phone, straight on) over one shared blurred scene photo.
    ::before = the scene (blurred, desaturated), ::after = a surface veil so the screens stay the only colour. Sizes in cqw scale with the card. */
-.work-media { aspect-ratio: 4 / 3; container-type: inline-size; }
+.work-media { aspect-ratio: 4 / 3; container-type: inline-size; border-radius: var(--r-media); }
 .work-media::before { content: ""; position: absolute; inset: -48px; background: var(--surface) url("../work/_scene/scene.webp") center / cover no-repeat; filter: blur(24px) saturate(.6); }
 .work-media::after { content: ""; position: absolute; inset: 0; background: rgb(244 244 244 / .35); }
 .work-media .lift { z-index: 1; }
@@ -294,7 +298,17 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 .work-device-screen img { display: block; width: 100%; height: auto; }
 /* Laptop base: a little wider than the lid, with a notch and a soft contact shadow. */
 .work-device::after { content: ""; display: block; height: 1.8cqw; margin: 0 -6%; border-radius: .4cqw .4cqw 2cqw 2cqw; background: linear-gradient(180deg, var(--surface-3), var(--surface-2)); box-shadow: inset 0 -1px 0 var(--hair), 0 2cqw 3cqw -1.6cqw rgba(29, 29, 31, .45); }
+/* A ready-made device mockup (media.mockup): transparent, already framed, centred like the lone laptop. */
+.work-mockup { position: absolute; left: 8%; top: 50%; width: 84%; height: auto; transform: translateY(-50%); }
+/* media.wide: hero.png's frames span 6–98% of its width, so 100% width shifted 2% left centres them at ~91% of the card. */
+.work-mockup.is-wide { left: -2%; width: 100%; }
 .work-phone { position: absolute; z-index: 1; right: 6%; bottom: 7%; width: 22%; height: auto; border: .9cqw solid var(--ink); border-radius: 3.6cqw; background: var(--page); box-shadow: 0 16px 32px -12px rgba(29, 29, 31, .4); }
+/* Flat media (data-flat): the 16:10 desktop screen full-bleed, no frames or scene; a hairline keeps a white navbar off the white page. Hover zooms instead of lifting. */
+.work-media.is-flat { aspect-ratio: 16 / 10; }
+.work-media.is-flat::before { content: none; }
+.work-media.is-flat::after { z-index: 2; border-radius: inherit; background: none; box-shadow: inset 0 0 0 1px var(--hair); pointer-events: none; }
+.work-flat { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.tile.is-flat:hover .lift { transform: scale(1.03); }
 .work-head { display: flex; flex-direction: column; gap: 4px; }
 .work-title { margin: 0; }
 .work-title a { text-decoration: none; }
@@ -303,12 +317,12 @@ a.tile:hover .lift, a:hover > .tile .lift { transform: translateY(-6px); }
 /* Card tags are static labels, not actions: square-ish corners, tight padding, regular weight, so they never read like the round 看作品 pill. */
 .work-tags .work-tag { padding: 2px 8px; border-radius: 6px; font-weight: 400; line-height: 1.5; }
 .work-tag.is-status { background: transparent; box-shadow: inset 0 0 0 1px rgba(29, 29, 31, .14); }
-.work-more { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px; }
+.work-more { border-radius: var(--r-media); display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px; }
 
 @keyframes e3SheetIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes e3LinkIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .sheet, .sheet-link, .sheet-foot { animation: none; }
   .menu-btn svg, .lift, .pill, .flink svg, .nav-link { transition: none; }
-  a.tile:hover .lift, a:hover > .tile .lift { transform: none; }
+  a.tile:hover .lift, a:hover > .tile .lift, a.tile.is-flat:hover .lift { transform: none; }
 }
